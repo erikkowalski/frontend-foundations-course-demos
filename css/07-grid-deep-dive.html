@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Demo 07 - Grid Deep Dive</title>
+  <!-- Inter webfont from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="lesson.css">
+  <style>
+    .grid-demo {
+      display: grid;
+      gap: 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 0.75rem;
+    }
+
+    .three-col {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .named-areas {
+      grid-template-columns: 2fr 1fr;
+      grid-template-areas:
+        "hero side"
+        "content side";
+    }
+
+    .cell {
+      border-radius: 8px;
+      padding: 0.75rem;
+      border: 1px solid #bfdbfe;
+      background: #dbeafe;
+      min-height: 70px;
+    }
+
+    .hero {
+      grid-area: hero;
+      background: #fee2e2;
+      border-color: #fecaca;
+    }
+
+    .content {
+      grid-area: content;
+      background: #dcfce7;
+      border-color: #bbf7d0;
+    }
+
+    .side {
+      grid-area: side;
+      background: #fef3c7;
+      border-color: #fde68a;
+    }
+
+    .span-2 {
+      grid-column: span 2;
+      background: #ede9fe;
+      border-color: #ddd6fe;
+    }
+  </style>
+</head>
+<body>
+  <main class="stack">
+    <h1>Grid Deep Dive</h1>
+    <p class="hint">Use this file to compare equal columns, spanning, and named layout areas.</p>
+
+    <section class="card stack">
+      <h2>Tracks + Span</h2>
+      <!-- Grid tracks are rows/columns defined by grid-template rules -->
+      <div class="grid-demo three-col">
+        <div class="cell">1</div>
+        <div class="cell">2</div>
+        <div class="cell">3</div>
+        <div class="cell span-2">4 spans 2 columns</div>
+        <div class="cell">5</div>
+      </div>
+    </section>
+
+    <section class="card stack">
+      <h2>Named Areas</h2>
+      <!-- Named areas make larger page regions easier to reason about -->
+      <div class="grid-demo named-areas">
+        <div class="cell hero">hero</div>
+        <div class="cell content">content</div>
+        <div class="cell side">side</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

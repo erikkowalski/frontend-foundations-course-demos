@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML Demo 02 - Text, Links, Lists</title>
+  <!-- Inter webfont from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* A readable text column for content-focused lessons */
+    body {
+      margin: 2rem auto;
+      max-width: 760px;
+      padding: 0 1rem;
+      font-family: "Inter", Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    code {
+      background: #f3f4f6;
+      padding: 0.1rem 0.25rem;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Text, Links, and Lists</h1>
+
+  <!-- Text semantics: these tags add meaning, not just style -->
+  <h2>Text Elements</h2>
+  <p>This is a paragraph. You can include <strong>strong importance</strong> and <em>emphasis</em>.</p>
+  <p>Use <abbr title="HyperText Markup Language">HTML</abbr> abbreviations for clarity.</p>
+  <!-- blockquote represents quoted content from another source -->
+  <blockquote cite="https://developer.mozilla.org">
+    Structure first, style second.
+  </blockquote>
+
+  <!-- Link types: internal page jump vs external destination -->
+  <h2>Links</h2>
+  <p>
+    Internal link: <a href="#checklist">jump to checklist</a><br>
+    External link: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener noreferrer">MDN HTML Docs</a>
+  </p>
+
+  <!-- List patterns: unordered, ordered, and description list -->
+  <h2>Lists</h2>
+  <h3>Unordered</h3>
+  <ul>
+    <li>Wireframes</li>
+    <li>Mockups</li>
+    <li>Prototype</li>
+  </ul>
+
+  <h3>Ordered</h3>
+  <ol>
+    <li>Plan content</li>
+    <li>Build structure</li>
+    <li>Apply styles</li>
+  </ol>
+
+  <h3 id="checklist">Description List</h3>
+  <dl>
+    <dt>Semantic HTML</dt>
+    <dd>HTML that describes content meaning.</dd>
+    <dt>Accessibility</dt>
+    <dd>Design and code usable by more people.</dd>
+  </dl>
+</body>
+</html>

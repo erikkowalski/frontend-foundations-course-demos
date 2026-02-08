@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Demo 05 - Positioning Models</title>
+  <!-- Inter webfont from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="lesson.css">
+  <style>
+    .position-stage {
+      position: relative;
+      min-height: 220px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 1rem;
+      background: #fff;
+      overflow: auto;
+    }
+
+    .box {
+      width: 130px;
+      padding: 0.5rem;
+      border-radius: 8px;
+      border: 1px solid #9ca3af;
+      background: #f3f4f6;
+    }
+
+    .relative-box {
+      position: relative;
+      top: 12px;
+      left: 16px;
+      background: #dbeafe;
+      border-color: #93c5fd;
+    }
+
+    .absolute-box {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: #fee2e2;
+      border-color: #fca5a5;
+    }
+
+    .fixed-chip {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      background: #ccfbf1;
+      border: 1px solid #5eead4;
+      border-radius: 999px;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.875rem;
+    }
+
+    .sticky-row {
+      position: sticky;
+      top: 0;
+      background: #fef9c3;
+      border: 1px solid #fde047;
+      border-radius: 8px;
+      padding: 0.5rem;
+    }
+
+    .scroll-column {
+      display: grid;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="stack">
+    <h1>Positioning Models</h1>
+    <p class="hint">This file compares static, relative, absolute, fixed, and sticky.</p>
+
+    <section class="card stack">
+      <h2>Relative + Absolute</h2>
+      <!-- Absolute box positions itself against the nearest positioned ancestor -->
+      <div class="position-stage">
+        <div class="box">Static (default)</div>
+        <div class="box relative-box">Relative offset</div>
+        <div class="box absolute-box">Absolute corner</div>
+      </div>
+    </section>
+
+    <section class="card stack">
+      <h2>Sticky</h2>
+      <!-- Scroll this area: sticky item pins to the top of its scrolling container -->
+      <div class="position-stage">
+        <div class="sticky-row">I stay at the top while this box scrolls.</div>
+        <div class="scroll-column">
+          <div class="box">Row 1</div>
+          <div class="box">Row 2</div>
+          <div class="box">Row 3</div>
+          <div class="box">Row 4</div>
+          <div class="box">Row 5</div>
+          <div class="box">Row 6</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fixed element is attached to viewport, not a section/container -->
+  <div class="fixed-chip">Fixed to viewport</div>
+</body>
+</html>

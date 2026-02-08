@@ -1,0 +1,62 @@
+/* Shared tokens used by all CSS demos */
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --ink: #111827;
+  --subtle: #4b5563;
+  --line: #d1d5db;
+  --accent: #0f766e;
+}
+
+/* Make element sizing predictable: width includes border/padding */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Base page styles reused by each lesson page */
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.5;
+}
+
+/* Content container */
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+}
+
+/* Generic content card */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+/* Vertical rhythm helper: adds top margin to siblings only */
+.stack > * + * {
+  margin-top: 0.75rem;
+}
+
+/* Secondary explanatory text */
+.hint {
+  color: var(--subtle);
+  font-size: 0.95rem;
+}
+
+/* Optional button helper class (not required in every demo) */
+.button {
+  display: inline-block;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  padding: 0.5rem 0.75rem;
+  text-decoration: none;
+}

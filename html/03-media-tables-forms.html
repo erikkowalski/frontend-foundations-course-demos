@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML Demo 03 - Media, Tables, Forms</title>
+  <!-- Inter webfont from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Keep styles simple so markup concepts stay the focus */
+    body {
+      margin: 2rem auto;
+      max-width: 860px;
+      padding: 0 1rem;
+      font-family: "Inter", Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.75rem;
+    }
+
+    th,
+    td {
+      border: 1px solid #cbd5e1;
+      padding: 0.5rem;
+      text-align: left;
+    }
+
+    fieldset {
+      margin-top: 1rem;
+      padding: 1rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+    }
+
+    input,
+    textarea,
+    button {
+      font: inherit;
+      padding: 0.5rem;
+      margin-top: 0.25rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Media, Tables, and Forms</h1>
+
+  <section>
+    <h2>Media</h2>
+    <!-- figure + figcaption is the semantic pattern for media with a caption -->
+    <figure>
+      <img src="../../img/star-trails.jpg" alt="Star trails in the night sky">
+      <figcaption>Example figure with caption.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Table</h2>
+    <!-- Tables are for tabular data (not page layout) -->
+    <table>
+      <caption>Week 4 Crit Checkpoints</caption>
+      <thead>
+        <tr>
+          <th scope="col">Item</th>
+          <th scope="col">Status</th>
+          <th scope="col">Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Mobile mockups</td>
+          <td>In progress</td>
+          <td>Need clearer hierarchy</td>
+        </tr>
+        <tr>
+          <td>Desktop mockups</td>
+          <td>Complete</td>
+          <td>Ready for critique</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Form</h2>
+    <!-- action="#" keeps this demo local and non-submitting -->
+    <form action="#" method="post">
+      <!-- fieldset + legend groups related form controls -->
+      <fieldset>
+        <legend>Project Check-In</legend>
+
+        <!-- label for/id pairing improves accessibility and click targets -->
+        <label for="student-name">Name</label><br>
+        <input id="student-name" name="student_name" type="text" required><br><br>
+
+        <label for="project-stage">Current stage</label><br>
+        <select id="project-stage" name="project_stage">
+          <option value="wireframes">Wireframes</option>
+          <option value="mockups">Mockups</option>
+          <option value="prototype">Prototype</option>
+        </select><br><br>
+
+        <label for="feedback">Feedback request</label><br>
+        <textarea id="feedback" name="feedback" rows="4"></textarea><br><br>
+
+        <button type="submit">Submit</button>
+      </fieldset>
+    </form>
+  </section>
+</body>
+</html>

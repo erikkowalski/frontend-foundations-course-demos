@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML Demo 08 - Debugging HTML</title>
+  <!-- Inter webfont from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 2rem auto;
+      max-width: 960px;
+      padding: 0 1rem;
+      font-family: "Inter", Arial, Helvetica, sans-serif;
+      line-height: 1.55;
+      color: #111827;
+      background: #f8fafc;
+    }
+
+    section {
+      margin: 1rem 0;
+      padding: 1rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    pre {
+      background: #111827;
+      color: #e5e7eb;
+      padding: 0.75rem;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+
+    .good {
+      border-color: #bbf7d0;
+      background: #f0fdf4;
+    }
+
+    .bad {
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+  </style>
+</head>
+<body>
+  <h1>Debugging HTML</h1>
+  <p>This file teaches students what to check first when markup behaves unexpectedly.</p>
+
+  <section class="bad">
+    <h2>Common HTML Mistakes</h2>
+    <ul>
+      <li>Broken nesting (for example, placing block tags inside inline-only contexts).</li>
+      <li>Duplicate <code>id</code> values used on multiple elements.</li>
+      <li>Missing closing tags that cause layout "drift".</li>
+      <li>Broken links or wrong relative image paths.</li>
+      <li>Skipping label + input association in forms.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Example: Broken vs Correct</h2>
+    <h3>Broken Pattern</h3>
+    <!-- Use escaped code so students can read errors without breaking this page -->
+    <pre><code>&lt;ul&gt;
+  &lt;li&gt;First item
+  &lt;li&gt;Second item
+&lt;/div&gt;</code></pre>
+
+    <h3>Correct Pattern</h3>
+    <pre><code>&lt;ul&gt;
+  &lt;li&gt;First item&lt;/li&gt;
+  &lt;li&gt;Second item&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+  </section>
+
+  <section class="good">
+    <h2>Debug Checklist</h2>
+    <ol>
+      <li>Validate structure with the <a href="https://validator.w3.org/" target="_blank" rel="noopener noreferrer">W3C Validator</a>.</li>
+      <li>Inspect element tree in browser DevTools.</li>
+      <li>Check file paths and filenames (including uppercase/lowercase).</li>
+      <li>Search for duplicate IDs.</li>
+      <li>Confirm heading order and landmark tags still make sense.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Class Exercise</h2>
+    <p>
+      Create three deliberate HTML mistakes in a copy of one demo file, then fix each one and document what changed.
+    </p>
+  </section>
+</body>
+</html>

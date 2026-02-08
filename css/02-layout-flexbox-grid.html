@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Demo 02 - Flexbox and Grid</title>
+  <!-- Inter webfont from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="lesson.css">
+  <style>
+    /* Flexbox: one-dimensional layout (row OR column) */
+    .flex-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      padding: 0.5rem 0.75rem;
+      background: #ccfbf1;
+      border: 1px solid #99f6e4;
+      border-radius: 999px;
+    }
+
+    /* Grid: two-dimensional layout (rows AND columns) */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .tile {
+      min-height: 110px;
+      padding: 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <main class="stack">
+    <h1>Layout with Flexbox and Grid</h1>
+
+    <!-- Flexbox is ideal for nav bars, button rows, and toolbars -->
+    <section class="card stack">
+      <h2>Flexbox</h2>
+      <div class="flex-row">
+        <span class="chip">Nav Item</span>
+        <span class="chip">Nav Item</span>
+        <span class="chip">Nav Item</span>
+        <span class="chip">Nav Item</span>
+      </div>
+    </section>
+
+    <!-- Grid is ideal for card galleries and page regions -->
+    <section class="card stack">
+      <h2>Grid</h2>
+      <div class="grid">
+        <article class="tile">Card 1</article>
+        <article class="tile">Card 2</article>
+        <article class="tile">Card 3</article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Demo 06 - Flexbox Deep Dive</title>
+  <!-- Inter webfont from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="lesson.css">
+  <style>
+    .flex-demo {
+      display: flex;
+      gap: 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 0.75rem;
+      min-height: 120px;
+    }
+
+    .item {
+      border-radius: 8px;
+      padding: 0.5rem;
+      background: #dbeafe;
+      border: 1px solid #93c5fd;
+      text-align: center;
+    }
+
+    .grow-1 {
+      flex: 1;
+    }
+
+    .grow-2 {
+      flex: 2;
+      background: #fde68a;
+      border-color: #fcd34d;
+    }
+
+    .axis-row {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .axis-column {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .wrap-demo {
+      flex-wrap: wrap;
+    }
+
+    .wide {
+      width: 180px;
+    }
+  </style>
+</head>
+<body>
+  <main class="stack">
+    <h1>Flexbox Deep Dive</h1>
+    <p class="hint">Use this to teach axes, alignment, growth, shrink, basis, and wrapping behavior.</p>
+
+    <section class="card stack">
+      <h2>Main Axis + Cross Axis</h2>
+      <!-- flex-direction chooses the main axis direction -->
+      <div class="flex-demo axis-row">
+        <div class="item">A</div>
+        <div class="item">B</div>
+        <div class="item">C</div>
+      </div>
+      <div class="flex-demo axis-column">
+        <div class="item">Column A</div>
+        <div class="item">Column B</div>
+        <div class="item">Column C</div>
+      </div>
+    </section>
+
+    <section class="card stack">
+      <h2>Flex Growth Ratios</h2>
+      <!-- flex: 2 takes twice the free space of flex: 1 -->
+      <div class="flex-demo">
+        <div class="item grow-1">flex: 1</div>
+        <div class="item grow-2">flex: 2</div>
+        <div class="item grow-1">flex: 1</div>
+      </div>
+    </section>
+
+    <section class="card stack">
+      <h2>Wrapping</h2>
+      <!-- Without wrapping, items would overflow or shrink aggressively -->
+      <div class="flex-demo wrap-demo">
+        <div class="item wide">Card 1</div>
+        <div class="item wide">Card 2</div>
+        <div class="item wide">Card 3</div>
+        <div class="item wide">Card 4</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

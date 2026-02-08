@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport helps maintain readable scale on mobile -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML Demo 04 - Accessibility Basics</title>
+  <!-- Inter webfont from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Inter", Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+      color: #111827;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: 0;
+      background: #111827;
+      color: #ffffff;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0 0 8px 0;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 0;
+    }
+
+    header,
+    main,
+    footer {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    section {
+      margin-bottom: 1rem;
+      padding: 1rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    img {
+      max-width: 100%;
+      border-radius: 8px;
+    }
+
+    .form-row {
+      margin-bottom: 0.75rem;
+    }
+
+    .help {
+      color: #4b5563;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Skip links are useful for keyboard and screen-reader users -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header>
+    <h1>Accessibility Basics</h1>
+    <p>This page demonstrates practical accessibility patterns in plain HTML.</p>
+  </header>
+
+  <!-- main landmark helps assistive technology understand page regions -->
+  <main id="main-content">
+    <section>
+      <h2>Heading Structure</h2>
+      <!-- Keep heading levels in a logical order -->
+      <h3>Level 3 heading inside section</h3>
+      <p>Headings should describe content structure, not just visual size.</p>
+    </section>
+
+    <section>
+      <h2>Alternative Text</h2>
+      <!-- Meaningful image: alt explains content/context -->
+      <img src="../../img/graphic-design.jpg" alt="Desk setup with drawing tablet and design tools">
+      <p class="help">Use descriptive alt text for informative images.</p>
+
+      <!-- Decorative image pattern (empty alt) shown as code, not rendered -->
+      <pre><code>&lt;img src="divider.svg" alt=""&gt;</code></pre>
+      <p class="help">Use empty alt text when an image is purely decorative.</p>
+    </section>
+
+    <section>
+      <h2>Form Labels and Help Text</h2>
+      <form action="#" method="post">
+        <div class="form-row">
+          <!-- Label + input id pairing is required for robust accessibility -->
+          <label for="student-email">Email Address</label><br>
+          <input id="student-email" name="student_email" type="email" aria-describedby="email-help" required>
+          <div id="email-help" class="help">Use your school email so feedback can be delivered.</div>
+        </div>
+
+        <div class="form-row">
+          <label for="goals">Learning Goal</label><br>
+          <textarea id="goals" name="goals" rows="4"></textarea>
+        </div>
+
+        <button type="submit">Submit Check-In</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Demo 04 | Accessibility starts with semantic structure and clear labels.</p>
+  </footer>
+</body>
+</html>

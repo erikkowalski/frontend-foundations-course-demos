@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Character encoding should be declared early -->
+  <meta charset="UTF-8">
+  <!-- Viewport controls mobile scaling -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- The title appears in browser tabs and search results -->
+  <title>HTML Demo 05 - Document Head, SEO, and Meta Tags</title>
+
+  <!-- Meta description is commonly used as search snippet text -->
+  <meta name="description" content="Teaching demo showing practical head tags for SEO, social previews, and metadata.">
+
+  <!-- Canonical URL helps search engines understand preferred URL -->
+  <link rel="canonical" href="https://example.edu/web-design-comm/demos/head-meta">
+
+  <!-- Favicon (replace with your own icon path in real projects) -->
+  <link rel="icon" href="../../img/star-trails.jpg">
+
+  <!-- Open Graph tags improve social sharing previews -->
+  <meta property="og:title" content="HTML Demo: Head and Meta Tags">
+  <meta property="og:description" content="A reference for title, description, canonical, and social metadata tags.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="../../img/graphic-design.jpg">
+
+  <!-- Inter webfont from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 2rem auto;
+      max-width: 900px;
+      padding: 0 1rem;
+      font-family: "Inter", Arial, Helvetica, sans-serif;
+      line-height: 1.55;
+      color: #111827;
+      background: #f8fafc;
+    }
+
+    section {
+      margin: 1rem 0;
+      padding: 1rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    code {
+      background: #f3f4f6;
+      padding: 0.15rem 0.35rem;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Document Head, SEO, and Meta Tags</h1>
+  <p>
+    Most of this lesson is in the <code>&lt;head&gt;</code>. Open this file in your editor and inspect the head comments.
+  </p>
+
+  <section>
+    <h2>Core Tags to Always Include</h2>
+    <ul>
+      <li><code>&lt;meta charset="UTF-8"&gt;</code> for character encoding</li>
+      <li><code>&lt;meta name="viewport"...&gt;</code> for mobile behavior</li>
+      <li><code>&lt;title&gt;</code> for tab and search context</li>
+      <li><code>meta description</code> for search snippet quality</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Social Preview Tags</h2>
+    <p>Open Graph tags control how a link preview appears when shared in many apps/platforms.</p>
+    <p>Real project tip: use an absolute URL for <code>og:image</code>.</p>
+  </section>
+
+  <section>
+    <h2>Class Exercise</h2>
+    <ol>
+      <li>Change the title and description to match your own project topic.</li>
+      <li>Replace canonical URL with your final site URL.</li>
+      <li>Replace OG image with a project preview image.</li>
+    </ol>
+  </section>
+</body>
+</html>

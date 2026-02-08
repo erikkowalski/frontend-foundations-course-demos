@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport keeps text/layout readable on mobile screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Design Comm Demos</title>
+  <!-- Inter webfont from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* CSS custom properties: easy to retheme from one place */
+    :root {
+      --ink: #1f2937;
+      --paper: #f8fafc;
+      --line: #d1d5db;
+      --accent: #0f766e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.5;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1rem 4rem;
+    }
+
+    h1 {
+      margin-top: 0;
+    }
+
+    section {
+      margin: 2rem 0;
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+
+    li + li {
+      margin-top: 0.5rem;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 2px;
+    }
+  </style>
+</head>
+<body>
+  <!-- This file is a launcher. Each section links to a teaching sequence. -->
+  <main>
+    <header>
+      <h1>Web Design Comm: In-Class Demo Files</h1>
+      <p>Use this page to open lecture demos in sequence.</p>
+    </header>
+
+    <section>
+      <!-- Start with semantic HTML before introducing styling systems -->
+      <h2>HTML Demos</h2>
+      <ul>
+        <li><a href="html/01-semantic-structure.html">01 - Semantic Structure</a></li>
+        <li><a href="html/02-text-links-lists.html">02 - Text, Links, and Lists</a></li>
+        <li><a href="html/03-media-tables-forms.html">03 - Media, Tables, and Forms</a></li>
+        <li><a href="html/04-accessibility-basics.html">04 - Accessibility Basics</a></li>
+        <li><a href="html/05-document-head-seo-meta.html">05 - Document Head, SEO, and Meta Tags</a></li>
+        <li><a href="html/06-semantic-patterns.html">06 - Semantic Page Patterns</a></li>
+        <li><a href="html/07-forms-deep-dive.html">07 - Forms Deep Dive</a></li>
+        <li><a href="html/08-debugging-html.html">08 - Debugging HTML</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <!-- CSS demos assume the HTML concepts above are already familiar -->
+      <h2>CSS Demos</h2>
+      <ul>
+        <li><a href="css/01-selectors-box-model.html">01 - Selectors and Box Model</a></li>
+        <li><a href="css/02-layout-flexbox-grid.html">02 - Flexbox and Grid Layout</a></li>
+        <li><a href="css/03-responsive-breakpoints.html">03 - Responsive Breakpoints</a></li>
+        <li><a href="css/04-normal-flow-block-inline.html">04 - Normal Flow, Block, and Inline</a></li>
+        <li><a href="css/05-positioning-models.html">05 - Positioning Models (Relative/Absolute/Fixed/Sticky)</a></li>
+        <li><a href="css/06-flexbox-deep-dive.html">06 - Flexbox Deep Dive</a></li>
+        <li><a href="css/07-grid-deep-dive.html">07 - Grid Deep Dive</a></li>
+        <li><a href="css/08-layout-patterns.html">08 - Common Layout Patterns</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <!-- Bootstrap demos show framework classes after core CSS fundamentals -->
+      <h2>Bootstrap Demos</h2>
+      <ul>
+        <li><a href="bootstrap/01-bootstrap-starter.html">01 - Bootstrap Starter</a></li>
+        <li><a href="bootstrap/02-layout-utilities.html">02 - Layout and Utilities</a></li>
+        <li><a href="bootstrap/03-components-patterns.html">03 - Components and Patterns</a></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

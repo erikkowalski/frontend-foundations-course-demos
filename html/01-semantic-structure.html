@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Always include viewport for responsive behavior -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML Demo 01 - Semantic Structure</title>
+  <!-- Inter webfont from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Light visual styles to make structural regions easy to see */
+    body {
+      margin: 0;
+      font-family: "Inter", Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+    }
+
+    header,
+    nav,
+    main,
+    aside,
+    footer,
+    article,
+    section {
+      padding: 1rem;
+      border: 1px solid #e5e7eb;
+      margin: 0.5rem;
+      border-radius: 6px;
+    }
+
+    header,
+    footer {
+      background: #f3f4f6;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- header: intro content for the page -->
+  <header>
+    <h1>Semantic Structure Demo</h1>
+    <p>Page-level tags communicate meaning before any styling.</p>
+  </header>
+
+  <!-- nav: major site/page navigation -->
+  <nav aria-label="Main navigation">
+    <a href="#">Home</a> |
+    <a href="#">Projects</a> |
+    <a href="#">Resources</a>
+  </nav>
+
+  <!-- wrapper div used only for layout; semantic content is inside -->
+  <div class="layout">
+    <!-- main: primary content of the page -->
+    <main>
+      <!-- article: standalone unit of content -->
+      <article>
+        <h2>Article Title</h2>
+        <p>Use <code>&lt;article&gt;</code> for independent, shareable content.</p>
+      </article>
+      <!-- section: related content grouped under a heading -->
+      <section>
+        <h3>Section Heading</h3>
+        <p>Use <code>&lt;section&gt;</code> to group related content under a heading.</p>
+      </section>
+    </main>
+
+    <!-- aside: supporting content related to main area -->
+    <aside>
+      <h2>Aside</h2>
+      <p>Use <code>&lt;aside&gt;</code> for supplementary content.</p>
+    </aside>
+  </div>
+
+  <!-- footer: closing info and metadata -->
+  <footer>
+    <p>Demo 01 | Web Design Comm</p>
+  </footer>
+</body>
+</html>

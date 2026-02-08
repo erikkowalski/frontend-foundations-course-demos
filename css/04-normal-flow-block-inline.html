@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Demo 04 - Normal Flow, Block, and Inline</title>
+  <!-- Inter webfont from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="lesson.css">
+  <style>
+    /*
+      Normal flow is the browser's default layout mode.
+      Block elements stack vertically. Inline elements flow in a text line.
+    */
+    .demo-area {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.75rem;
+      background: #fff;
+    }
+
+    .block-box {
+      display: block;
+      border: 1px solid #99f6e4;
+      background: #ecfeff;
+      padding: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .inline-box {
+      display: inline;
+      border: 1px solid #c4b5fd;
+      background: #ede9fe;
+      padding: 0.25rem;
+    }
+
+    .inline-block-box {
+      display: inline-block;
+      width: 120px;
+      border: 1px solid #fcd34d;
+      background: #fef3c7;
+      padding: 0.5rem;
+      margin-right: 0.25rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="stack">
+    <h1>Normal Flow, Block, and Inline</h1>
+    <p class="hint">This module explains default layout behavior before Flexbox or Grid.</p>
+
+    <section class="card stack">
+      <h2>Block Elements</h2>
+      <!-- Each div stretches to full available width and starts on a new line -->
+      <div class="demo-area">
+        <div class="block-box">Block item A</div>
+        <div class="block-box">Block item B</div>
+        <div class="block-box">Block item C</div>
+      </div>
+    </section>
+
+    <section class="card stack">
+      <h2>Inline Elements</h2>
+      <!-- Inline spans stay in the same line unless wrapping is needed -->
+      <p class="demo-area">
+        <span class="inline-box">inline A</span>
+        <span class="inline-box">inline B</span>
+        <span class="inline-box">inline C</span>
+      </p>
+    </section>
+
+    <section class="card stack">
+      <h2>Inline-Block</h2>
+      <!-- Inline-block combines line flow behavior with box dimensions -->
+      <div class="demo-area">
+        <div class="inline-block-box">120px box</div>
+        <div class="inline-block-box">120px box</div>
+        <div class="inline-block-box">120px box</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

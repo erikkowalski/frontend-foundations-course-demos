@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Demo 03 - Responsive Breakpoints</title>
+  <!-- Inter webfont from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="lesson.css">
+  <style>
+    /* Mobile-first default: single column */
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 1rem;
+      min-height: 140px;
+    }
+
+    /* At 700px and up: switch to 2 columns */
+    @media (min-width: 700px) {
+      .layout {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* At 1024px and up: switch to 3 columns with wider primary area */
+    @media (min-width: 1024px) {
+      .layout {
+        grid-template-columns: 2fr 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="stack">
+    <h1>Responsive Breakpoints</h1>
+    <p class="hint">Resize the browser to show 1-column, 2-column, then 3-column layout.</p>
+
+    <section class="layout">
+      <article class="panel">Primary Content</article>
+      <aside class="panel">Secondary Content</aside>
+      <aside class="panel">Related Links</aside>
+    </section>
+  </main>
+</body>
+</html>

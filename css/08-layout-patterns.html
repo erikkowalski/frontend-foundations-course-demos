@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Demo 08 - Common Layout Patterns</title>
+  <!-- Inter webfont from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="lesson.css">
+  <style>
+    .pattern {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.75rem;
+      background: #fff;
+    }
+
+    /* Pattern 1: stacked layout for mobile-first approach */
+    .stacked {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    /* Pattern 2: split layout at a medium breakpoint */
+    .split {
+      display: grid;
+      gap: 0.75rem;
+      grid-template-columns: 1fr;
+    }
+
+    /* Pattern 3: simple card gallery using auto-fit */
+    .gallery {
+      display: grid;
+      gap: 0.75rem;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+
+    .box {
+      min-height: 90px;
+      border-radius: 8px;
+      border: 1px solid #bfdbfe;
+      background: #dbeafe;
+      padding: 0.75rem;
+    }
+
+    .box-secondary {
+      border-color: #bbf7d0;
+      background: #dcfce7;
+    }
+
+    @media (min-width: 820px) {
+      .split {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="stack">
+    <h1>Common Layout Patterns</h1>
+    <p class="hint">These patterns map directly to common student project page structures.</p>
+
+    <section class="card stack">
+      <h2>Pattern 1: Stacked Mobile Sections</h2>
+      <!-- Good default pattern for narrow screens -->
+      <div class="pattern stacked">
+        <div class="box">Hero</div>
+        <div class="box box-secondary">Content</div>
+        <div class="box">Footer CTA</div>
+      </div>
+    </section>
+
+    <section class="card stack">
+      <h2>Pattern 2: Content + Sidebar</h2>
+      <!-- At >= 820px, this changes from stacked to split -->
+      <div class="pattern split">
+        <div class="box">Main content column</div>
+        <div class="box box-secondary">Sidebar / metadata</div>
+      </div>
+    </section>
+
+    <section class="card stack">
+      <h2>Pattern 3: Card Gallery</h2>
+      <!-- auto-fit with minmax creates responsive columns without many media queries -->
+      <div class="pattern gallery">
+        <div class="box">Card A</div>
+        <div class="box">Card B</div>
+        <div class="box">Card C</div>
+        <div class="box">Card D</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

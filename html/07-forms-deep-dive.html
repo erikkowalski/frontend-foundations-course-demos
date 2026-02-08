@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML Demo 07 - Forms Deep Dive</title>
+  <!-- Inter webfont from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 2rem auto;
+      max-width: 900px;
+      padding: 0 1rem;
+      font-family: "Inter", Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+      color: #111827;
+    }
+
+    form {
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      padding: 1rem;
+      background: #ffffff;
+    }
+
+    fieldset {
+      margin-bottom: 1rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 1rem;
+    }
+
+    .row {
+      margin-bottom: 0.75rem;
+    }
+
+    input,
+    select,
+    textarea,
+    button {
+      font: inherit;
+      padding: 0.45rem;
+      margin-top: 0.25rem;
+    }
+
+    .hint {
+      color: #4b5563;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Forms Deep Dive</h1>
+  <p>Use this file to teach input types, grouping, validation attributes, and accessible labels.</p>
+
+  <!-- action="#" keeps the exercise local so students can test without a backend -->
+  <form action="#" method="post">
+    <!-- Group contact fields together -->
+    <fieldset>
+      <legend>Contact Info</legend>
+
+      <div class="row">
+        <label for="full-name">Full Name</label><br>
+        <input id="full-name" name="full_name" type="text" minlength="2" required>
+      </div>
+
+      <div class="row">
+        <label for="email">Email</label><br>
+        <input id="email" name="email" type="email" required>
+      </div>
+
+      <div class="row">
+        <label for="portfolio-url">Portfolio URL</label><br>
+        <input id="portfolio-url" name="portfolio_url" type="url" placeholder="https://">
+      </div>
+
+      <div class="row">
+        <label for="phone">Phone (10 digits)</label><br>
+        <input id="phone" name="phone" type="tel" pattern="[0-9]{10}">
+        <div class="hint">Pattern enforces 10 numeric digits only.</div>
+      </div>
+    </fieldset>
+
+    <!-- Group project-specific fields together -->
+    <fieldset>
+      <legend>Project Check-In</legend>
+
+      <div class="row">
+        <label for="stage">Current Stage</label><br>
+        <select id="stage" name="stage">
+          <option value="wireframes">Wireframes</option>
+          <option value="mockups">Mockups</option>
+          <option value="prototype">Prototype</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label for="review-date">Crit Date</label><br>
+        <input id="review-date" name="review_date" type="date">
+      </div>
+
+      <div class="row">
+        <label for="confidence">Confidence Level (0-10)</label><br>
+        <input id="confidence" name="confidence" type="range" min="0" max="10" value="6">
+      </div>
+
+      <div class="row">
+        <span>Need instructor feedback this week?</span><br>
+        <!-- Radio inputs share name so only one can be selected -->
+        <label><input type="radio" name="feedback_needed" value="yes" required> Yes</label>
+        <label><input type="radio" name="feedback_needed" value="no"> No</label>
+      </div>
+
+      <div class="row">
+        <label><input type="checkbox" name="assets_ready"> I have all image/text assets prepared</label>
+      </div>
+
+      <div class="row">
+        <label for="notes">Notes for Critique</label><br>
+        <textarea id="notes" name="notes" rows="4"></textarea>
+      </div>
+    </fieldset>
+
+    <button type="submit">Submit Form</button>
+    <button type="reset">Reset Form</button>
+  </form>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML Demo 06 - Semantic Page Patterns</title>
+  <!-- Inter webfont from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Inter", Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+      color: #111827;
+      background: #f8fafc;
+    }
+
+    header,
+    main,
+    footer {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    nav ul {
+      list-style: none;
+      padding-left: 0;
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    article,
+    aside,
+    section {
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 1rem;
+    }
+
+    img {
+      max-width: 100%;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Pattern: site header + navigation -->
+  <header>
+    <h1>Semantic Page Patterns</h1>
+    <p>This demo shows common semantic structures for portfolio/project pages.</p>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#featured">Featured</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Pattern: featured work cards using article elements -->
+    <section id="featured">
+      <h2>Featured Work</h2>
+      <div class="grid">
+        <article>
+          <h3>Project Card 1</h3>
+          <img src="../../img/graphic-design.jpg" alt="Design workspace with tablet and creative tools">
+          <p>Each card is an <code>&lt;article&gt;</code> because it can stand alone as a content unit.</p>
+        </article>
+        <article>
+          <h3>Project Card 2</h3>
+          <img src="../../img/star-trails.jpg" alt="Star trails photograph in a night landscape">
+          <p>Use semantic tags first; styling comes later with CSS.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Pattern: main content plus supporting aside -->
+    <section id="about">
+      <h2>About This Project</h2>
+      <p>This section holds core explanatory content.</p>
+      <aside>
+        <h3>Aside: Related Context</h3>
+        <p>Use <code>&lt;aside&gt;</code> for related but not primary content.</p>
+      </aside>
+    </section>
+
+    <!-- Pattern: dedicated contact section near end of document -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Email: <a href="mailto:student@example.edu">student@example.edu</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Demo 06 | Semantic patterns make layouts easier to maintain and style.</p>
+  </footer>
+</body>
+</html>
