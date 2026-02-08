@@ -39,9 +39,20 @@ Then follow the modules in order.
   - `01-bootstrap-starter.html`
   - `02-layout-utilities.html`
   - `03-components-patterns.html`
+  - `04-navigation-options.html`
+  - `05-travel-site-structure.html`
+  - `travel-site-starter/`:
+    - `index.html`
+    - `destinations.html`
+    - `itinerary.html`
+    - `contact.html`
+    - `starter.css`
+- `assets/images/`:
+  - `graphic-design.jpg`
+  - `star-trails.jpg`
 
 ## Notes
 
 - Most files include detailed inline comments for students.
 - Google Fonts (Inter) and Bootstrap assets are loaded by CDN.
-- Image assets are referenced from `../img` in the parent project.
+- Image assets are included locally in `assets/images/` for standalone hosting.

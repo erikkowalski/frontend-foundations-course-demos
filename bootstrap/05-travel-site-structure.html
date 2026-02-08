@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bootstrap Demo 05 - Travel Site Structure Patterns</title>
+  <!-- Inter webfont from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <style>
+    body {
+      font-family: "Inter", sans-serif;
+      background: #f8fafc;
+    }
+
+    .wire {
+      border: 2px dashed #93c5fd;
+      background: #eff6ff;
+      border-radius: 8px;
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: #1e3a8a;
+      padding: 0.75rem;
+      text-align: center;
+    }
+
+    .wire-muted {
+      border-color: #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+    }
+  </style>
+</head>
+<body>
+  <main class="container py-4">
+    <header class="mb-4">
+      <h1 class="h3">Travel Site Structure Patterns</h1>
+      <p class="mb-0">These are simple Bootstrap blueprints teams can adapt for Project 2.</p>
+    </header>
+
+    <section class="card mb-4">
+      <div class="card-body">
+        <h2 class="h5">Pattern A: Home Page</h2>
+        <p class="small text-body-secondary">Goal: introduce brand, featured destinations, and a clear call-to-action.</p>
+
+        <!-- Home page skeleton -->
+        <div class="row g-2">
+          <div class="col-12"><div class="wire">Navbar</div></div>
+          <div class="col-12"><div class="wire">Hero (headline + button)</div></div>
+          <div class="col-12 col-md-4"><div class="wire">Featured Destination Card</div></div>
+          <div class="col-12 col-md-4"><div class="wire">Featured Destination Card</div></div>
+          <div class="col-12 col-md-4"><div class="wire">Featured Destination Card</div></div>
+          <div class="col-12"><div class="wire wire-muted">Footer</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card mb-4">
+      <div class="card-body">
+        <h2 class="h5">Pattern B: Destination Listing Page</h2>
+        <p class="small text-body-secondary">Goal: filter and browse options quickly.</p>
+
+        <!-- Listing page skeleton with sidebar filters -->
+        <div class="row g-2">
+          <div class="col-12"><div class="wire">Navbar + Breadcrumbs</div></div>
+          <div class="col-12 col-lg-3"><div class="wire">Filter Sidebar</div></div>
+          <div class="col-12 col-lg-9">
+            <div class="row g-2">
+              <div class="col-12 col-md-6"><div class="wire">Destination Card</div></div>
+              <div class="col-12 col-md-6"><div class="wire">Destination Card</div></div>
+              <div class="col-12 col-md-6"><div class="wire">Destination Card</div></div>
+              <div class="col-12 col-md-6"><div class="wire">Destination Card</div></div>
+            </div>
+          </div>
+          <div class="col-12"><div class="wire wire-muted">Pagination + Footer</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card mb-4">
+      <div class="card-body">
+        <h2 class="h5">Pattern C: Destination Detail / Itinerary Page</h2>
+        <p class="small text-body-secondary">Goal: combine storytelling with practical trip information.</p>
+
+        <!-- Detail page skeleton with sticky side info -->
+        <div class="row g-2">
+          <div class="col-12"><div class="wire">Navbar</div></div>
+          <div class="col-12"><div class="wire">Large Destination Image + Title</div></div>
+          <div class="col-12 col-lg-8"><div class="wire">Itinerary Sections (Day 1, Day 2, Day 3)</div></div>
+          <div class="col-12 col-lg-4"><div class="wire">Trip Facts / Price / CTA</div></div>
+          <div class="col-12"><div class="wire wire-muted">Related Trips + Footer</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="alert alert-info mb-0">
+      <h2 class="h6">Project 2 Tip</h2>
+      <p class="mb-0">Keep a shared component list across team members: navbar, footer, button styles, cards, and section spacing.</p>
+    </section>
+  </main>
+</body>
+</html>

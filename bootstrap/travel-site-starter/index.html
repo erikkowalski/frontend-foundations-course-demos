@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Starter - Home</title>
+  <!-- Inter webfont from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="starter.css">
+</head>
+<body>
+  <!-- Shared navbar should stay visually consistent across all pages -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="index.html">Coastal Routes</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNav" aria-controls="siteNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="siteNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="destinations.html">Destinations</a></li>
+          <li class="nav-item"><a class="nav-link" href="itinerary.html">Itinerary</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <!-- Hero section: headline, pitch, and primary CTA -->
+    <section class="hero text-center">
+      <h1 class="display-6 fw-semibold">Build Your Next Group Adventure</h1>
+      <p class="lead mb-4">Bootstrap-based travel website starter for Project 2 teams.</p>
+      <a class="btn btn-light btn-lg" href="destinations.html">Explore Destinations</a>
+    </section>
+
+    <section class="section-space">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h4 mb-0">Featured Places</h2>
+        <a class="btn btn-outline-primary btn-sm" href="destinations.html">View all</a>
+      </div>
+
+      <!-- Card grid pattern used in many travel websites -->
+      <div class="row g-3">
+        <div class="col-12 col-md-6 col-lg-4">
+          <article class="card h-100">
+            <img src="../../assets/images/star-trails.jpg" class="card-img-top" alt="Night sky star trails over landscape">
+            <div class="card-body">
+              <h3 class="h5 card-title">Desert Night Camp</h3>
+              <p class="card-text">Stargazing trip with guided hikes and evening workshops.</p>
+            </div>
+          </article>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <article class="card h-100">
+            <img src="../../assets/images/graphic-design.jpg" class="card-img-top" alt="Creative workspace with digital tablet">
+            <div class="card-body">
+              <h3 class="h5 card-title">Design City Tour</h3>
+              <p class="card-text">Explore architecture, museums, and local creative studios.</p>
+            </div>
+          </article>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <article class="card h-100">
+            <img src="../../assets/images/star-trails.jpg" class="card-img-top" alt="Night sky landscape">
+            <div class="card-body">
+              <h3 class="h5 card-title">Mountain Weekend</h3>
+              <p class="card-text">A three-day itinerary focused on trails, views, and food.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer bg-dark text-white py-4">
+    <div class="container">
+      <p class="mb-0 small">Travel Starter Demo | Keep nav/footer shared across every page.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>
