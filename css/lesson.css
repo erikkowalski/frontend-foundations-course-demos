@@ -50,6 +50,34 @@ main {
   font-size: 0.95rem;
 }
 
+/* Short explanatory callout block for each lesson section */
+.callout {
+  border-left: 3px solid var(--accent);
+  background: #f0fdfa;
+  padding: 0.6rem 0.75rem;
+  border-radius: 6px;
+  color: #134e4a;
+  font-size: 0.92rem;
+}
+
+/* Bullet list used to explain what each demo element is showing */
+.explain-list {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.explain-list li + li {
+  margin-top: 0.35rem;
+}
+
+/* Inline CSS rule label shown inside demo elements */
+.meta {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.72rem;
+  color: #475569;
+}
+
 /* Optional button helper class (not required in every demo) */
 .button {
   display: inline-block;

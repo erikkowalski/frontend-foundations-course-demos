@@ -14,8 +14,33 @@
   <style>
     body {
       font-family: "Inter", sans-serif;
+      background: #f8fafc;
+    }
+
+    .callout {
+      border-left: 4px solid #0d6efd;
+      background: #e7f1ff;
+      padding: 0.65rem 0.8rem;
+      border-radius: 0.4rem;
+    }
+
+    .meta {
+      display: block;
+      font-size: 0.78rem;
+      color: #475569;
+      margin-top: 0.25rem;
+    }
+
+    .explain-list {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+
+    .explain-list li + li {
+      margin-top: 0.35rem;
     }
   </style>
+  <script src="../assets/module-nav.js" defer></script>
 </head>
 <body class="bg-light">
   <!-- container centers content and adds responsive max-widths -->
@@ -23,15 +48,30 @@
     <!-- display-6 and lead are typography utility classes -->
     <h1 class="display-6">Bootstrap Starter</h1>
     <p class="lead">Bootstrap gives you a fast baseline for layout and components.</p>
+    <p class="callout mb-4">Your goal: understand how utility classes and component classes produce a complete UI with minimal custom CSS.</p>
+    <ul class="explain-list mb-4">
+      <li><strong><code>.container</code></strong> sets responsive page width and horizontal padding.</li>
+      <li><strong><code>.display-6</code> + <code>.lead</code></strong> provide hierarchy without custom typography CSS.</li>
+      <li><strong>Component classes</strong> like <code>.alert</code> and <code>.btn</code> produce consistent patterns immediately.</li>
+    </ul>
 
     <!-- Component example: alert -->
     <div class="alert alert-info" role="alert">
       This is a Bootstrap alert component.
+      <span class="meta">Classes used: .alert .alert-info</span>
     </div>
 
     <!-- Component example: button variants -->
-    <button class="btn btn-primary">Primary Button</button>
-    <button class="btn btn-outline-secondary">Secondary Button</button>
+    <div class="d-flex flex-wrap gap-3 align-items-start">
+      <div>
+        <button class="btn btn-primary">Primary Button</button>
+        <span class="meta">Classes: .btn .btn-primary</span>
+      </div>
+      <div>
+        <button class="btn btn-outline-secondary">Secondary Button</button>
+        <span class="meta">Classes: .btn .btn-outline-secondary</span>
+      </div>
+    </div>
   </div>
 
   <!-- Bootstrap JS bundle enables interactive components -->

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <!-- viewport keeps text/layout readable on mobile screens -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Web Design Comm Demos</title>
+  <title>Choose Your Demo Module</title>
   <!-- Inter webfont from Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,18 +62,19 @@
       text-decoration-thickness: 2px;
     }
   </style>
+  <script src="assets/module-nav.js" defer></script>
 </head>
 <body>
   <!-- This file is a launcher. Each section links to a teaching sequence. -->
   <main>
     <header>
-      <h1>Web Design Comm: In-Class Demo Files</h1>
-      <p>Use this page to open lecture demos in sequence.</p>
+      <h1>Choose Your Demo Module</h1>
+      <p>Start with HTML, then move to CSS, then Bootstrap. Open each lesson in order.</p>
     </header>
 
-    <section>
+    <section id="html-demos">
       <!-- Start with semantic HTML before introducing styling systems -->
-      <h2>HTML Demos</h2>
+      <h2>Start with HTML</h2>
       <ul>
         <li><a href="html/01-semantic-structure.html">01 - Semantic Structure</a></li>
         <li><a href="html/02-text-links-lists.html">02 - Text, Links, and Lists</a></li>
@@ -86,9 +87,9 @@
       </ul>
     </section>
 
-    <section>
+    <section id="css-demos">
       <!-- CSS demos assume the HTML concepts above are already familiar -->
-      <h2>CSS Demos</h2>
+      <h2>Then Practice CSS</h2>
       <ul>
         <li><a href="css/01-selectors-box-model.html">01 - Selectors and Box Model</a></li>
         <li><a href="css/02-layout-flexbox-grid.html">02 - Flexbox and Grid Layout</a></li>
@@ -101,9 +102,9 @@
       </ul>
     </section>
 
-    <section>
+    <section id="bootstrap-demos">
       <!-- Bootstrap demos show framework classes after core CSS fundamentals -->
-      <h2>Bootstrap Demos</h2>
+      <h2>Then Build with Bootstrap</h2>
       <ul>
         <li><a href="bootstrap/01-bootstrap-starter.html">01 - Bootstrap Starter</a></li>
         <li><a href="bootstrap/02-layout-utilities.html">02 - Layout and Utilities</a></li>

@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Travel Starter - Home</title>
+  <!-- Keep font + framework includes identical across pages -->
   <!-- Inter webfont from Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +15,7 @@
 </head>
 <body>
   <!-- Shared navbar should stay visually consistent across all pages -->
-  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <nav class="navbar navbar-expand-lg navbar-dark site-nav">
     <div class="container">
       <a class="navbar-brand fw-semibold" href="index.html">Coastal Routes</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNav" aria-controls="siteNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -31,54 +32,99 @@
     </div>
   </nav>
 
+  <!-- Full-bleed hero carousel: overlay text + indicators (no arrows) -->
+  <section class="carousel-bleed">
+    <div id="homeHeroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5200">
+      <!-- Indicators map 1:1 to each slide below -->
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#homeHeroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#homeHeroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#homeHeroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+      </div>
+
+      <!-- Each .carousel-item is one full-bleed slide -->
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="../../assets/images/DJI_0234.jpg" alt="Coastal village and ocean at sunset">
+          <div class="carousel-caption text-start">
+            <div class="carousel-caption-card">
+              <p class="kicker mb-2">Coastal Routes</p>
+              <h1 class="display-5 fw-semibold mb-2">Simple Multi-Page Travel Starter</h1>
+              <p class="mb-0">A clean Bootstrap baseline for Project 2 teams.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <img src="../../assets/images/DJI_0222.jpg" alt="Open ocean horizon with soft clouds">
+          <div class="carousel-caption text-start">
+            <div class="carousel-caption-card">
+              <p class="kicker mb-2">Structure First</p>
+              <h2 class="h2 fw-semibold mb-2">Build Shared Components Once</h2>
+              <p class="mb-0">Reuse nav, cards, and footer patterns across every page.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <img src="../../assets/images/star-trails.jpg" alt="Night sky with circular star trails">
+          <div class="carousel-caption text-start">
+            <div class="carousel-caption-card">
+              <p class="kicker mb-2">Ship As A Team</p>
+              <h2 class="h2 fw-semibold mb-2">Assign Pages, Keep Design Consistent</h2>
+              <p class="mb-0">Split page ownership while keeping one visual system.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Starter-friendly content: two reusable card modules + one media strip -->
   <main class="container py-4">
-    <!-- Hero section: headline, pitch, and primary CTA -->
-    <section class="hero text-center">
-      <h1 class="display-6 fw-semibold">Build Your Next Group Adventure</h1>
-      <p class="lead mb-4">Bootstrap-based travel website starter for Project 2 teams.</p>
-      <a class="btn btn-light btn-lg" href="destinations.html">Explore Destinations</a>
+    <section class="section-space">
+      <h2 class="h4 mb-3">Start Here</h2>
+      <div class="row g-3">
+        <div class="col-12 col-md-6">
+          <article class="card h-100">
+            <img src="../../assets/images/DJI_0222.jpg" class="card-img-top" alt="Open ocean horizon and soft clouds">
+            <div class="card-body">
+              <h3 class="h5 card-title">Destination Ideas</h3>
+              <p class="card-text mb-3">Use a consistent card pattern for quick browsing.</p>
+              <a class="btn btn-outline-primary btn-sm" href="destinations.html">Go to Destinations</a>
+            </div>
+          </article>
+        </div>
+        <div class="col-12 col-md-6">
+          <article class="card h-100">
+            <img src="../../assets/images/star-trails.jpg" class="card-img-top" alt="Night sky with visible star trails">
+            <div class="card-body">
+              <h3 class="h5 card-title">Trip Plan</h3>
+              <p class="card-text mb-3">Keep itinerary content easy to scan and edit in teams.</p>
+              <a class="btn btn-outline-primary btn-sm" href="itinerary.html">Go to Itinerary</a>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
     <section class="section-space">
-      <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2 class="h4 mb-0">Featured Places</h2>
-        <a class="btn btn-outline-primary btn-sm" href="destinations.html">View all</a>
-      </div>
-
-      <!-- Card grid pattern used in many travel websites -->
-      <div class="row g-3">
-        <div class="col-12 col-md-6 col-lg-4">
-          <article class="card h-100">
-            <img src="../../assets/images/star-trails.jpg" class="card-img-top" alt="Night sky star trails over landscape">
-            <div class="card-body">
-              <h3 class="h5 card-title">Desert Night Camp</h3>
-              <p class="card-text">Stargazing trip with guided hikes and evening workshops.</p>
-            </div>
-          </article>
+      <h2 class="h5 mb-3">Photo Strip</h2>
+      <div class="row g-3 photo-strip">
+        <div class="col-12 col-md-4">
+          <img src="../../assets/images/DJI_0080.jpg.webp" alt="Open ocean with distant horizon">
         </div>
-        <div class="col-12 col-md-6 col-lg-4">
-          <article class="card h-100">
-            <img src="../../assets/images/graphic-design.jpg" class="card-img-top" alt="Creative workspace with digital tablet">
-            <div class="card-body">
-              <h3 class="h5 card-title">Design City Tour</h3>
-              <p class="card-text">Explore architecture, museums, and local creative studios.</p>
-            </div>
-          </article>
+        <div class="col-12 col-md-4">
+          <img src="../../assets/images/IMG_3839.jpg.webp" alt="Coastal landscape photograph">
         </div>
-        <div class="col-12 col-md-6 col-lg-4">
-          <article class="card h-100">
-            <img src="../../assets/images/star-trails.jpg" class="card-img-top" alt="Night sky landscape">
-            <div class="card-body">
-              <h3 class="h5 card-title">Mountain Weekend</h3>
-              <p class="card-text">A three-day itinerary focused on trails, views, and food.</p>
-            </div>
-          </article>
+        <div class="col-12 col-md-4">
+          <img src="../../assets/images/IMG_7673.jpg.webp" alt="Waterfront scenery">
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="page-footer bg-dark text-white py-4">
+  <footer class="page-footer">
     <div class="container">
       <p class="mb-0 small">Travel Starter Demo | Keep nav/footer shared across every page.</p>
     </div>

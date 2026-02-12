@@ -15,18 +15,47 @@
       font-family: "Inter", sans-serif;
       background: #f8fafc;
     }
+
+    .callout {
+      border-left: 4px solid #0d6efd;
+      background: #e7f1ff;
+      padding: 0.65rem 0.8rem;
+      border-radius: 0.4rem;
+    }
+
+    .explain-list {
+      margin: 0.6rem 0 0;
+      padding-left: 1.2rem;
+    }
+
+    .explain-list li + li {
+      margin-top: 0.35rem;
+    }
+
+    .meta {
+      display: block;
+      font-size: 0.78rem;
+      color: #475569;
+      margin-top: 0.25rem;
+    }
   </style>
+  <script src="../assets/module-nav.js" defer></script>
 </head>
 <body>
   <main class="container py-4">
     <header class="mb-4">
       <h1 class="h3">Navigation Options for Multi-Page Sites</h1>
       <p class="mb-0">Use this as a reference when teams choose a nav style for Project 2.</p>
+      <p class="callout mt-3 mb-0">Your goal: choose one primary nav pattern and one secondary nav pattern with your team, then keep it consistent across every page.</p>
     </header>
 
     <section class="mb-5">
       <h2 class="h5">1) Standard Responsive Navbar</h2>
       <p class="small text-body-secondary">Good default for most project websites.</p>
+      <ul class="explain-list">
+        <li>Use this when your top-level nav has 4-6 links.</li>
+        <li>The collapse toggle appears on smaller screens automatically.</li>
+      </ul>
 
       <!-- Classic responsive navbar with collapse -->
       <nav class="navbar navbar-expand-lg bg-white border rounded px-3">
@@ -43,11 +72,16 @@
           </ul>
         </div>
       </nav>
+      <p class="meta">Classes used: .navbar .navbar-expand-lg .navbar-nav .nav-link</p>
     </section>
 
     <section class="mb-5">
       <h2 class="h5">2) Navbar with Dropdown + CTA</h2>
       <p class="small text-body-secondary">Useful when one nav item contains multiple sub-pages.</p>
+      <ul class="explain-list">
+        <li>Use dropdown when one section has nested pages (for example multiple regions).</li>
+        <li>Add one CTA button when there is a single primary action.</li>
+      </ul>
 
       <!-- Dropdown pattern for grouped sub-pages -->
       <nav class="navbar navbar-expand-lg bg-dark navbar-dark rounded px-3">
@@ -71,11 +105,16 @@
           <a class="btn btn-warning" href="#">Book Now</a>
         </div>
       </nav>
+      <p class="meta">Classes used: .dropdown .dropdown-menu .btn</p>
     </section>
 
     <section class="mb-5">
       <h2 class="h5">3) Tabs and Pills for Secondary Navigation</h2>
       <p class="small text-body-secondary">Good for sub-sections inside one page.</p>
+      <ul class="explain-list">
+        <li>Tabs are good for sectional content areas within a single page.</li>
+        <li>Pills are a stylistic alternative for category navigation.</li>
+      </ul>
 
       <!-- Tabs can be used as in-page navigation for content groups -->
       <ul class="nav nav-tabs mb-3">
@@ -92,11 +131,16 @@
         <li class="nav-item"><a class="nav-link" href="#">Adventure</a></li>
         <li class="nav-item"><a class="nav-link" href="#">Food</a></li>
       </ul>
+      <p class="meta">Classes used: .nav .nav-tabs / .nav-pills .nav-link</p>
     </section>
 
     <section>
       <h2 class="h5">4) Offcanvas Navigation (Mobile-Friendly)</h2>
       <p class="small text-body-secondary">Great when many links do not fit well in a collapsed row.</p>
+      <ul class="explain-list">
+        <li>Offcanvas creates a full menu panel for compact layouts.</li>
+        <li>Best when your site has many links or utility actions.</li>
+      </ul>
 
       <!-- Offcanvas hides a full menu in a side panel -->
       <nav class="navbar bg-white border rounded px-3">
@@ -121,6 +165,7 @@
           </ul>
         </div>
       </div>
+      <p class="meta">Classes used: .offcanvas .offcanvas-end .list-group</p>
     </section>
   </main>
 

@@ -20,6 +20,26 @@
       overflow: auto;
     }
 
+    .position-stage.position-demo {
+      padding-top: 2rem;
+    }
+
+    /*
+      Extra spacing so static and relative examples are visually distinct.
+    */
+    .static-box {
+      margin-bottom: 2.75rem;
+    }
+
+    /*
+      Sticky works when there is a real scrolling context.
+      This fixed height + overflow creates that context.
+    */
+    .sticky-stage {
+      height: 240px;
+      overflow-y: auto;
+    }
+
     .box {
       width: 130px;
       padding: 0.5rem;
@@ -34,6 +54,35 @@
       left: 16px;
       background: #dbeafe;
       border-color: #93c5fd;
+      z-index: 1;
+    }
+
+    /*
+      This overlay marks where the relative box would sit in normal flow
+      before top/left offsets are applied.
+    */
+    .relative-box::before {
+      content: "";
+      position: absolute;
+      top: -12px;
+      left: -16px;
+      width: 100%;
+      height: 100%;
+      border: 1px dashed #93c5fd;
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
+    .relative-box::after {
+      content: "Original flow slot";
+      position: absolute;
+      bottom: -1.35rem;
+      left: -16px;
+      font-size: 0.72rem;
+      color: #1d4ed8;
+      background: #fff;
+      padding: 0 0.2rem;
+      white-space: nowrap;
     }
 
     .absolute-box {
@@ -58,6 +107,7 @@
     .sticky-row {
       position: sticky;
       top: 0;
+      z-index: 1;
       background: #fef9c3;
       border: 1px solid #fde047;
       border-radius: 8px;
@@ -70,6 +120,7 @@
       margin-top: 0.75rem;
     }
   </style>
+  <script src="../assets/module-nav.js" defer></script>
 </head>
 <body>
   <main class="stack">
@@ -78,19 +129,43 @@
 
     <section class="card stack">
       <h2>Relative + Absolute</h2>
+      <p class="hint">Each label below maps directly to one visible box and its CSS rule.</p>
+      <ul class="explain-list">
+        <li><strong>Static:</strong> default flow positioning. It stays where normal document flow puts it.</li>
+        <li><strong>Relative:</strong> keeps its flow space, then shifts by <code>top</code>/<code>left</code>.</li>
+        <li><strong>Absolute:</strong> leaves flow and positions itself from the nearest positioned ancestor.</li>
+      </ul>
       <!-- Absolute box positions itself against the nearest positioned ancestor -->
-      <div class="position-stage">
-        <div class="box">Static (default)</div>
-        <div class="box relative-box">Relative offset</div>
-        <div class="box absolute-box">Absolute corner</div>
+      <div class="position-stage position-demo">
+        <div class="box static-box">
+          Static (default)
+          <span class="meta">position: static;</span>
+        </div>
+        <div class="box relative-box">
+          Relative offset
+          <span class="meta">position: relative; top: 12px; left: 16px;</span>
+        </div>
+        <div class="box absolute-box">
+          Absolute corner
+          <span class="meta">position: absolute; top: 16px; right: 16px;</span>
+        </div>
       </div>
     </section>
 
     <section class="card stack">
       <h2>Sticky</h2>
+      <p class="callout">Your goal: compare container-based sticking (<code>sticky</code>) with viewport-based pinning (<code>fixed</code>).</p>
+      <ul class="explain-list">
+        <li><strong>Sticky row:</strong> scrolls normally, then pins at <code>top: 0</code> inside this box.</li>
+        <li><strong>Sticky stage:</strong> has fixed height + internal scroll so sticky behavior is observable.</li>
+        <li><strong>Fixed chip:</strong> ignores container scroll and stays attached to viewport corner.</li>
+      </ul>
       <!-- Scroll this area: sticky item pins to the top of its scrolling container -->
-      <div class="position-stage">
-        <div class="sticky-row">I stay at the top while this box scrolls.</div>
+      <div class="position-stage sticky-stage">
+        <div class="sticky-row">
+          I stay at the top while this box scrolls.
+          <span class="meta">position: sticky; top: 0;</span>
+        </div>
         <div class="scroll-column">
           <div class="box">Row 1</div>
           <div class="box">Row 2</div>
@@ -98,6 +173,12 @@
           <div class="box">Row 4</div>
           <div class="box">Row 5</div>
           <div class="box">Row 6</div>
+          <div class="box">Row 7</div>
+          <div class="box">Row 8</div>
+          <div class="box">Row 9</div>
+          <div class="box">Row 10</div>
+          <div class="box">Row 11</div>
+          <div class="box">Row 12</div>
         </div>
       </div>
     </section>

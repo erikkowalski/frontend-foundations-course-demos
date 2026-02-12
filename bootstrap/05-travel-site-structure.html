@@ -16,6 +16,22 @@
       background: #f8fafc;
     }
 
+    .callout {
+      border-left: 4px solid #0dcaf0;
+      background: #e8f9fd;
+      padding: 0.65rem 0.8rem;
+      border-radius: 0.4rem;
+    }
+
+    .explain-list {
+      margin: 0.6rem 0 0;
+      padding-left: 1.2rem;
+    }
+
+    .explain-list li + li {
+      margin-top: 0.35rem;
+    }
+
     .wire {
       border: 2px dashed #93c5fd;
       background: #eff6ff;
@@ -36,18 +52,24 @@
       color: #334155;
     }
   </style>
+  <script src="../assets/module-nav.js" defer></script>
 </head>
 <body>
   <main class="container py-4">
     <header class="mb-4">
       <h1 class="h3">Travel Site Structure Patterns</h1>
       <p class="mb-0">These are simple Bootstrap blueprints teams can adapt for Project 2.</p>
+      <p class="callout mt-3 mb-0">Your goal: map page purpose first, then assign components and columns to each area.</p>
     </header>
 
     <section class="card mb-4">
       <div class="card-body">
         <h2 class="h5">Pattern A: Home Page</h2>
-        <p class="small text-body-secondary">Goal: introduce brand, featured destinations, and a clear call-to-action.</p>
+        <p class="small text-body-secondary">Your goal: introduce brand, featured destinations, and a clear call-to-action.</p>
+        <ul class="explain-list">
+          <li>Hero section establishes message and CTA.</li>
+          <li>Featured cards preview deeper pages.</li>
+        </ul>
 
         <!-- Home page skeleton -->
         <div class="row g-2">
@@ -64,7 +86,11 @@
     <section class="card mb-4">
       <div class="card-body">
         <h2 class="h5">Pattern B: Destination Listing Page</h2>
-        <p class="small text-body-secondary">Goal: filter and browse options quickly.</p>
+        <p class="small text-body-secondary">Your goal: filter and browse options quickly.</p>
+        <ul class="explain-list">
+          <li>Sidebar handles filters and quick controls.</li>
+          <li>Main grid handles destination cards responsively.</li>
+        </ul>
 
         <!-- Listing page skeleton with sidebar filters -->
         <div class="row g-2">
@@ -86,7 +112,11 @@
     <section class="card mb-4">
       <div class="card-body">
         <h2 class="h5">Pattern C: Destination Detail / Itinerary Page</h2>
-        <p class="small text-body-secondary">Goal: combine storytelling with practical trip information.</p>
+        <p class="small text-body-secondary">Your goal: combine storytelling with practical trip information.</p>
+        <ul class="explain-list">
+          <li>Main column carries narrative or day-by-day details.</li>
+          <li>Secondary column keeps key facts and conversion action visible.</li>
+        </ul>
 
         <!-- Detail page skeleton with sticky side info -->
         <div class="row g-2">

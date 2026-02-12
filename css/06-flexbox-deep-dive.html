@@ -57,45 +57,60 @@
       width: 180px;
     }
   </style>
+  <script src="../assets/module-nav.js" defer></script>
 </head>
 <body>
   <main class="stack">
     <h1>Flexbox Deep Dive</h1>
     <p class="hint">Use this to teach axes, alignment, growth, shrink, basis, and wrapping behavior.</p>
+    <p class="callout">Your goal: use container rules and item rules together to control the final layout.</p>
 
     <section class="card stack">
       <h2>Main Axis + Cross Axis</h2>
+      <ul class="explain-list">
+        <li><strong>Main axis:</strong> set by <code>flex-direction</code> (row vs column).</li>
+        <li><strong><code>justify-content</code>:</strong> alignment on main axis.</li>
+        <li><strong><code>align-items</code>:</strong> alignment on cross axis.</li>
+      </ul>
       <!-- flex-direction chooses the main axis direction -->
       <div class="flex-demo axis-row">
-        <div class="item">A</div>
-        <div class="item">B</div>
-        <div class="item">C</div>
+        <div class="item">A<span class="meta">row item</span></div>
+        <div class="item">B<span class="meta">space-between</span></div>
+        <div class="item">C<span class="meta">align-items: center</span></div>
       </div>
       <div class="flex-demo axis-column">
-        <div class="item">Column A</div>
-        <div class="item">Column B</div>
-        <div class="item">Column C</div>
+        <div class="item">Column A<span class="meta">direction: column</span></div>
+        <div class="item">Column B<span class="meta">cross-axis start</span></div>
+        <div class="item">Column C<span class="meta">stacked vertically</span></div>
       </div>
     </section>
 
     <section class="card stack">
       <h2>Flex Growth Ratios</h2>
+      <ul class="explain-list">
+        <li><strong><code>flex: 1</code></strong> receives one share of free space.</li>
+        <li><strong><code>flex: 2</code></strong> receives two shares of free space.</li>
+      </ul>
       <!-- flex: 2 takes twice the free space of flex: 1 -->
       <div class="flex-demo">
-        <div class="item grow-1">flex: 1</div>
-        <div class="item grow-2">flex: 2</div>
-        <div class="item grow-1">flex: 1</div>
+        <div class="item grow-1">flex: 1<span class="meta">1 share</span></div>
+        <div class="item grow-2">flex: 2<span class="meta">2 shares</span></div>
+        <div class="item grow-1">flex: 1<span class="meta">1 share</span></div>
       </div>
     </section>
 
     <section class="card stack">
       <h2>Wrapping</h2>
+      <ul class="explain-list">
+        <li><strong><code>flex-wrap: wrap</code></strong> allows items to break onto new lines.</li>
+        <li>Without wrapping, cards may overflow or shrink too much.</li>
+      </ul>
       <!-- Without wrapping, items would overflow or shrink aggressively -->
       <div class="flex-demo wrap-demo">
-        <div class="item wide">Card 1</div>
-        <div class="item wide">Card 2</div>
-        <div class="item wide">Card 3</div>
-        <div class="item wide">Card 4</div>
+        <div class="item wide">Card 1<span class="meta">fixed width: 180px</span></div>
+        <div class="item wide">Card 2<span class="meta">wrap candidate</span></div>
+        <div class="item wide">Card 3<span class="meta">wrap candidate</span></div>
+        <div class="item wide">Card 4<span class="meta">wrap candidate</span></div>
       </div>
     </section>
   </main>

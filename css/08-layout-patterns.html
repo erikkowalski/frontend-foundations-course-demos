@@ -56,39 +56,53 @@
       }
     }
   </style>
+  <script src="../assets/module-nav.js" defer></script>
 </head>
 <body>
   <main class="stack">
     <h1>Common Layout Patterns</h1>
     <p class="hint">These patterns map directly to common student project page structures.</p>
+    <p class="callout">Your goal: use repeatable layout recipes you can apply quickly to real pages.</p>
 
     <section class="card stack">
       <h2>Pattern 1: Stacked Mobile Sections</h2>
+      <ul class="explain-list">
+        <li>Default stacked flow is often best for phones.</li>
+        <li>No media query is required for this baseline pattern.</li>
+      </ul>
       <!-- Good default pattern for narrow screens -->
       <div class="pattern stacked">
-        <div class="box">Hero</div>
-        <div class="box box-secondary">Content</div>
-        <div class="box">Footer CTA</div>
+        <div class="box">Hero<span class="meta">top priority content</span></div>
+        <div class="box box-secondary">Content<span class="meta">main body section</span></div>
+        <div class="box">Footer CTA<span class="meta">conversion action</span></div>
       </div>
     </section>
 
     <section class="card stack">
       <h2>Pattern 2: Content + Sidebar</h2>
+      <ul class="explain-list">
+        <li>Starts as one column for mobile readability.</li>
+        <li>At <code>820px+</code> it becomes a <code>2fr 1fr</code> split layout.</li>
+      </ul>
       <!-- At >= 820px, this changes from stacked to split -->
       <div class="pattern split">
-        <div class="box">Main content column</div>
-        <div class="box box-secondary">Sidebar / metadata</div>
+        <div class="box">Main content column<span class="meta">2fr at desktop</span></div>
+        <div class="box box-secondary">Sidebar / metadata<span class="meta">1fr at desktop</span></div>
       </div>
     </section>
 
     <section class="card stack">
       <h2>Pattern 3: Card Gallery</h2>
+      <ul class="explain-list">
+        <li><code>auto-fit + minmax</code> creates responsive columns automatically.</li>
+        <li>Cards expand/contract without writing multiple media queries.</li>
+      </ul>
       <!-- auto-fit with minmax creates responsive columns without many media queries -->
       <div class="pattern gallery">
-        <div class="box">Card A</div>
-        <div class="box">Card B</div>
-        <div class="box">Card C</div>
-        <div class="box">Card D</div>
+        <div class="box">Card A<span class="meta">min width: 180px</span></div>
+        <div class="box">Card B<span class="meta">auto-fit track</span></div>
+        <div class="box">Card C<span class="meta">auto-fit track</span></div>
+        <div class="box">Card D<span class="meta">auto-fit track</span></div>
       </div>
     </section>
   </main>

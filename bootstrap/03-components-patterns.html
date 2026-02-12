@@ -13,8 +13,33 @@
   <style>
     body {
       font-family: "Inter", sans-serif;
+      background: #f8fafc;
+    }
+
+    .callout {
+      border-left: 4px solid #6f42c1;
+      background: #f3eefc;
+      padding: 0.65rem 0.8rem;
+      border-radius: 0.4rem;
+    }
+
+    .explain-list {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+
+    .explain-list li + li {
+      margin-top: 0.35rem;
+    }
+
+    .meta {
+      display: block;
+      font-size: 0.78rem;
+      color: #475569;
+      margin-top: 0.25rem;
     }
   </style>
+  <script src="../assets/module-nav.js" defer></script>
 </head>
 <body>
   <!-- Responsive navbar with collapse behavior on smaller screens -->
@@ -35,15 +60,25 @@
   </nav>
 
   <main class="container py-4">
+    <p class="callout">Your goal: combine core components (navbar, card, accordion, form) into a coherent page pattern.</p>
+    <ul class="explain-list mb-3">
+      <li><strong>Navbar</strong> handles global navigation with built-in collapse behavior.</li>
+      <li><strong>Cards</strong> package image, text, and actions for repeatable content items.</li>
+      <li><strong>Accordion + form controls</strong> introduce interactive and input components.</li>
+    </ul>
+
     <!-- Grid layout for three different component blocks -->
     <div class="row g-3">
       <div class="col-12 col-md-6 col-lg-4">
         <!-- Card component: image + body + action -->
         <div class="card h-100">
-          <img src="../assets/images/graphic-design.jpg" class="card-img-top" alt="Design tools and workspace">
+          <img src="../assets/images/DJI_0234.jpg" class="card-img-top" alt="Coastal neighborhood and ocean at golden hour">
           <div class="card-body">
             <h2 class="card-title h5">Card Component</h2>
-            <p class="card-text">Cards combine image, content, and actions in one pattern.</p>
+            <p class="card-text">
+              Cards combine image, content, and actions in one pattern.
+              <span class="meta">Classes: .card .card-img-top .card-body .btn</span>
+            </p>
             <a href="#" class="btn btn-primary">Read More</a>
           </div>
         </div>
@@ -59,7 +94,10 @@
               </button>
             </h2>
             <div id="itemOne" class="accordion-collapse collapse show" data-bs-parent="#faq">
-              <div class="accordion-body">Consistent UI and faster production across pages.</div>
+              <div class="accordion-body">
+                Consistent UI and faster production across pages.
+                <span class="meta">Classes: .accordion .accordion-item .accordion-button</span>
+              </div>
             </div>
           </div>
         </div>
@@ -78,6 +116,7 @@
             <textarea class="form-control" id="message" rows="3"></textarea>
           </div>
           <button class="btn btn-success" type="submit">Send</button>
+          <span class="meta">Classes: .form-label .form-control .btn</span>
         </form>
       </div>
     </div>

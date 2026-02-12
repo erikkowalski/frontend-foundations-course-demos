@@ -48,6 +48,8 @@ Then follow the modules in order.
     - `contact.html`
     - `starter.css`
 - `assets/images/`:
+  - `DJI_0222.jpg`
+  - `DJI_0234.jpg`
   - `graphic-design.jpg`
   - `star-trails.jpg`
 

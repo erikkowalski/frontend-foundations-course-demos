@@ -13,8 +13,33 @@
   <style>
     body {
       font-family: "Inter", sans-serif;
+      background: #f8fafc;
+    }
+
+    .callout {
+      border-left: 4px solid #198754;
+      background: #e9f7ef;
+      padding: 0.65rem 0.8rem;
+      border-radius: 0.4rem;
+    }
+
+    .explain-list {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+
+    .explain-list li + li {
+      margin-top: 0.35rem;
+    }
+
+    .meta {
+      display: block;
+      font-size: 0.78rem;
+      color: #475569;
+      margin-top: 0.25rem;
     }
   </style>
+  <script src="../assets/module-nav.js" defer></script>
 </head>
 <body>
   <!-- Utility classes handle spacing and color without custom CSS -->
@@ -25,18 +50,31 @@
   </header>
 
   <main class="container">
+    <p class="callout">Your goal: combine Bootstrap’s grid system with utility classes so you can build page layout quickly.</p>
+    <ul class="explain-list my-3">
+      <li><strong><code>.row</code> + <code>.col-*</code></strong> define responsive columns.</li>
+      <li><strong><code>.g-3</code></strong> adds consistent gutter spacing between grid columns/rows.</li>
+      <li><strong>Utility classes</strong> like <code>.p-3</code>, <code>.rounded</code>, and <code>.bg-light</code> control look without custom CSS.</li>
+    </ul>
+
     <!-- Grid system: .row + .col-* controls responsive columns -->
     <section class="row g-3 mb-4">
       <div class="col-12 col-md-8">
         <article class="p-3 border rounded h-100">
           <h2 class="h5">Main Column</h2>
-          <p class="mb-0">This column spans 12 on mobile, 8 on medium+ screens.</p>
+          <p class="mb-0">
+            This column spans 12 on mobile, 8 on medium+ screens.
+            <span class="meta">Classes: .col-12 .col-md-8</span>
+          </p>
         </article>
       </div>
       <div class="col-12 col-md-4">
         <aside class="p-3 border rounded h-100 bg-light">
           <h2 class="h5">Sidebar</h2>
-          <p class="mb-0">Spacing and color are utility classes.</p>
+          <p class="mb-0">
+            Spacing and color are utility classes.
+            <span class="meta">Classes: .p-3 .border .rounded .bg-light</span>
+          </p>
         </aside>
       </div>
     </section>

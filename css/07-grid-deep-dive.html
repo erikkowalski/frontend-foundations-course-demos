@@ -62,31 +62,41 @@
       border-color: #ddd6fe;
     }
   </style>
+  <script src="../assets/module-nav.js" defer></script>
 </head>
 <body>
   <main class="stack">
     <h1>Grid Deep Dive</h1>
     <p class="hint">Use this file to compare equal columns, spanning, and named layout areas.</p>
+    <p class="callout">Your goal: define grid tracks first, then use spanning and named areas to build the page layout.</p>
 
     <section class="card stack">
       <h2>Tracks + Span</h2>
+      <ul class="explain-list">
+        <li><strong><code>repeat(3, minmax(0, 1fr))</code></strong> creates three equal responsive columns.</li>
+        <li><strong><code>grid-column: span 2</code></strong> makes one item occupy two tracks.</li>
+      </ul>
       <!-- Grid tracks are rows/columns defined by grid-template rules -->
       <div class="grid-demo three-col">
-        <div class="cell">1</div>
-        <div class="cell">2</div>
-        <div class="cell">3</div>
-        <div class="cell span-2">4 spans 2 columns</div>
-        <div class="cell">5</div>
+        <div class="cell">1<span class="meta">col 1</span></div>
+        <div class="cell">2<span class="meta">col 2</span></div>
+        <div class="cell">3<span class="meta">col 3</span></div>
+        <div class="cell span-2">4 spans 2 columns<span class="meta">grid-column: span 2;</span></div>
+        <div class="cell">5<span class="meta">fills remaining track</span></div>
       </div>
     </section>
 
     <section class="card stack">
       <h2>Named Areas</h2>
+      <ul class="explain-list">
+        <li><strong><code>grid-template-areas</code></strong> names page regions in a visual map.</li>
+        <li>Each item connects with <code>grid-area: name;</code>.</li>
+      </ul>
       <!-- Named areas make larger page regions easier to reason about -->
       <div class="grid-demo named-areas">
-        <div class="cell hero">hero</div>
-        <div class="cell content">content</div>
-        <div class="cell side">side</div>
+        <div class="cell hero">hero<span class="meta">grid-area: hero</span></div>
+        <div class="cell content">content<span class="meta">grid-area: content</span></div>
+        <div class="cell side">side<span class="meta">grid-area: side</span></div>
       </div>
     </section>
   </main>

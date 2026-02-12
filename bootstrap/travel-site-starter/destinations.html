@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Travel Starter - Destinations</title>
+  <!-- Keep font + framework includes identical across pages -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -11,7 +12,8 @@
   <link rel="stylesheet" href="starter.css">
 </head>
 <body>
-  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <!-- Shared nav markup: students can update links in one pattern -->
+  <nav class="navbar navbar-expand-lg navbar-dark site-nav">
     <div class="container">
       <a class="navbar-brand fw-semibold" href="index.html">Coastal Routes</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNav" aria-controls="siteNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -31,60 +33,75 @@
   <main class="container py-4">
     <h1 class="h3 mb-4">Destinations</h1>
 
-    <div class="row g-4">
-      <!-- Sidebar filter column: common listing-page pattern -->
-      <aside class="col-12 col-lg-3">
-        <div class="card">
+    <!-- Responsive grid only: easier starter for student teams -->
+    <!-- col-12/col-md-6/col-lg-4 = 1 card per row on mobile, 2 on tablet, 3 on desktop -->
+    <div class="row g-3 mt-1">
+      <div class="col-12 col-md-6 col-lg-4">
+        <article class="card h-100">
+          <img src="../../assets/images/DJI_0234.jpg" class="card-img-top" alt="Coastal village and shoreline from above">
           <div class="card-body">
-            <h2 class="h6">Quick Filters</h2>
-            <div class="form-check">
-              <input class="form-check-input" type="checkbox" id="nature">
-              <label class="form-check-label" for="nature">Nature</label>
-            </div>
-            <div class="form-check">
-              <input class="form-check-input" type="checkbox" id="city">
-              <label class="form-check-label" for="city">City</label>
-            </div>
-            <div class="form-check mb-3">
-              <input class="form-check-input" type="checkbox" id="culture">
-              <label class="form-check-label" for="culture">Culture</label>
-            </div>
-            <button class="btn btn-primary btn-sm w-100">Apply</button>
+            <h2 class="h5">Harbor Village</h2>
+            <p class="mb-3">Walkable waterfront town with sunset viewpoints.</p>
+            <a class="btn btn-outline-primary btn-sm" href="itinerary.html">View Plan</a>
           </div>
-        </div>
-      </aside>
-
-      <!-- Destination cards in responsive grid -->
-      <section class="col-12 col-lg-9">
-        <div class="row g-3">
-          <div class="col-12 col-md-6">
-            <article class="card h-100">
-              <img src="../../assets/images/star-trails.jpg" class="card-img-top" alt="Stargazing night over mountain landscape">
-              <div class="card-body">
-                <h2 class="h5">Night Sky Valley</h2>
-                <p class="mb-3">Three nights of astrophotography and guided trails.</p>
-                <a class="btn btn-outline-primary btn-sm" href="itinerary.html">View Itinerary</a>
-              </div>
-            </article>
+        </article>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <article class="card h-100">
+          <img src="../../assets/images/DJI_0222.jpg" class="card-img-top" alt="Wide open ocean horizon and clouds">
+          <div class="card-body">
+            <h2 class="h5">Ocean Horizon</h2>
+            <p class="mb-3">Quiet coastal route focused on views and local food.</p>
+            <a class="btn btn-outline-primary btn-sm" href="itinerary.html">View Plan</a>
           </div>
-          <div class="col-12 col-md-6">
-            <article class="card h-100">
-              <img src="../../assets/images/graphic-design.jpg" class="card-img-top" alt="Creative studio desk with design equipment">
-              <div class="card-body">
-                <h2 class="h5">Creative Coast City</h2>
-                <p class="mb-3">Architecture tours, galleries, and neighborhood food spots.</p>
-                <a class="btn btn-outline-primary btn-sm" href="itinerary.html">View Itinerary</a>
-              </div>
-            </article>
+        </article>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <article class="card h-100">
+          <img src="../../assets/images/star-trails.jpg" class="card-img-top" alt="Night sky star trails">
+          <div class="card-body">
+            <h2 class="h5">Night Sky Camp</h2>
+            <p class="mb-3">Evening-focused trip with stargazing and fireside stops.</p>
+            <a class="btn btn-outline-primary btn-sm" href="itinerary.html">View Plan</a>
           </div>
-        </div>
-      </section>
+        </article>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <article class="card h-100">
+          <img src="../../assets/images/edk_architecture_01.jpg.webp" class="card-img-top" alt="Historic coastal architecture">
+          <div class="card-body">
+            <h2 class="h5">Historic District</h2>
+            <p class="mb-3">Architecture-focused route with walkable downtown stops.</p>
+            <a class="btn btn-outline-primary btn-sm" href="itinerary.html">View Plan</a>
+          </div>
+        </article>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <article class="card h-100">
+          <img src="../../assets/images/edk_architecture_03.jpg.webp" class="card-img-top" alt="Street-level architecture details">
+          <div class="card-body">
+            <h2 class="h5">Design Walk</h2>
+            <p class="mb-3">A route highlighting neighborhoods and building details.</p>
+            <a class="btn btn-outline-primary btn-sm" href="itinerary.html">View Plan</a>
+          </div>
+        </article>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <article class="card h-100">
+          <img src="../../assets/images/log-jam.jpg" class="card-img-top" alt="Coastal shoreline with driftwood">
+          <div class="card-body">
+            <h2 class="h5">Driftwood Cove</h2>
+            <p class="mb-3">Relaxed shoreline stop with easy trails and lookout points.</p>
+            <a class="btn btn-outline-primary btn-sm" href="itinerary.html">View Plan</a>
+          </div>
+        </article>
+      </div>
     </div>
   </main>
 
-  <footer class="page-footer bg-dark text-white py-4">
+  <footer class="page-footer">
     <div class="container">
-      <p class="mb-0 small">Destinations page | Sidebar + grid is a reusable structure.</p>
+      <p class="mb-0 small">Destinations page | Responsive card grid is a reusable structure.</p>
     </div>
   </footer>
 

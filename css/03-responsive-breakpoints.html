@@ -39,16 +39,32 @@
       }
     }
   </style>
+  <script src="../assets/module-nav.js" defer></script>
 </head>
 <body>
   <main class="stack">
     <h1>Responsive Breakpoints</h1>
     <p class="hint">Resize the browser to show 1-column, 2-column, then 3-column layout.</p>
+    <p class="callout">Your goal: build mobile-first CSS first, then progressively enhance at larger widths.</p>
+    <ul class="explain-list">
+      <li><strong>Base rule:</strong> one column for small screens.</li>
+      <li><strong><code>@media (min-width: 700px)</code>:</strong> switch to two columns.</li>
+      <li><strong><code>@media (min-width: 1024px)</code>:</strong> use three columns with wider primary area.</li>
+    </ul>
 
     <section class="layout">
-      <article class="panel">Primary Content</article>
-      <aside class="panel">Secondary Content</aside>
-      <aside class="panel">Related Links</aside>
+      <article class="panel">
+        Primary Content
+        <span class="meta">desktop: spans 2fr (largest column)</span>
+      </article>
+      <aside class="panel">
+        Secondary Content
+        <span class="meta">desktop: 1fr</span>
+      </aside>
+      <aside class="panel">
+        Related Links
+        <span class="meta">desktop: 1fr</span>
+      </aside>
     </section>
   </main>
 </body>

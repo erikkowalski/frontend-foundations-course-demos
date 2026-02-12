@@ -13,7 +13,7 @@
     /* Flexbox: one-dimensional layout (row OR column) */
     .flex-row {
       display: flex;
-      gap: 0.75rem;
+      gap: .75rem;
       flex-wrap: wrap;
     }
 
@@ -27,7 +27,7 @@
     /* Grid: two-dimensional layout (rows AND columns) */
     .grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.75rem;
     }
 
@@ -39,29 +39,41 @@
       background: #fff;
     }
   </style>
+  <script src="../assets/module-nav.js" defer></script>
 </head>
 <body>
   <main class="stack">
     <h1>Layout with Flexbox and Grid</h1>
+    <p class="callout">Your goal: compare one-dimensional layout (Flexbox) vs two-dimensional layout (Grid).</p>
 
     <!-- Flexbox is ideal for nav bars, button rows, and toolbars -->
     <section class="card stack">
       <h2>Flexbox</h2>
+      <ul class="explain-list">
+        <li><strong><code>display: flex</code></strong> puts children on one axis.</li>
+        <li><strong><code>gap</code></strong> creates spacing between items without margins.</li>
+        <li><strong><code>flex-wrap: wrap</code></strong> allows items to move to a new row.</li>
+      </ul>
       <div class="flex-row">
-        <span class="chip">Nav Item</span>
-        <span class="chip">Nav Item</span>
-        <span class="chip">Nav Item</span>
-        <span class="chip">Nav Item</span>
+        <span class="chip">Nav Item A<span class="meta">.chip + flex child</span></span>
+        <span class="chip">Nav Item B<span class="meta">flows in row</span></span>
+        <span class="chip">Nav Item C<span class="meta">wraps if needed</span></span>
+        <span class="chip">Nav Item D<span class="meta">same style, reusable</span></span>
       </div>
     </section>
 
     <!-- Grid is ideal for card galleries and page regions -->
     <section class="card stack">
       <h2>Grid</h2>
+      <ul class="explain-list">
+        <li><strong><code>display: grid</code></strong> creates row and column tracks.</li>
+        <li><strong><code>repeat(2, minmax(0, 1fr))</code></strong> makes two equal columns that can shrink safely.</li>
+        <li><strong><code>gap</code></strong> controls spacing between all cells.</li>
+      </ul>
       <div class="grid">
-        <article class="tile">Card 1</article>
-        <article class="tile">Card 2</article>
-        <article class="tile">Card 3</article>
+        <article class="tile">Card 1<span class="meta">column 1</span></article>
+        <article class="tile">Card 2<span class="meta">column 2</span></article>
+        <article class="tile">Card 3<span class="meta">next row, column 1</span></article>
       </div>
     </section>
   </main>

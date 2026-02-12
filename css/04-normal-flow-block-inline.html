@@ -45,19 +45,26 @@
       margin-right: 0.25rem;
     }
   </style>
+  <script src="../assets/module-nav.js" defer></script>
 </head>
 <body>
   <main class="stack">
     <h1>Normal Flow, Block, and Inline</h1>
     <p class="hint">This module explains default layout behavior before Flexbox or Grid.</p>
+    <p class="callout">Your goal: understand browser default flow first, so later layout systems make sense.</p>
+    <ul class="explain-list">
+      <li><strong>Block:</strong> starts on a new line and expands across available width.</li>
+      <li><strong>Inline:</strong> stays in text flow and does not start a new line.</li>
+      <li><strong>Inline-block:</strong> sits inline but accepts width/height like a box.</li>
+    </ul>
 
     <section class="card stack">
       <h2>Block Elements</h2>
       <!-- Each div stretches to full available width and starts on a new line -->
       <div class="demo-area">
-        <div class="block-box">Block item A</div>
-        <div class="block-box">Block item B</div>
-        <div class="block-box">Block item C</div>
+        <div class="block-box">Block item A <span class="meta">display: block;</span></div>
+        <div class="block-box">Block item B <span class="meta">new line + full row behavior</span></div>
+        <div class="block-box">Block item C <span class="meta">stacked vertically</span></div>
       </div>
     </section>
 
@@ -68,6 +75,7 @@
         <span class="inline-box">inline A</span>
         <span class="inline-box">inline B</span>
         <span class="inline-box">inline C</span>
+        <span class="meta">display: inline; all items flow on one text line.</span>
       </p>
     </section>
 
@@ -75,9 +83,9 @@
       <h2>Inline-Block</h2>
       <!-- Inline-block combines line flow behavior with box dimensions -->
       <div class="demo-area">
-        <div class="inline-block-box">120px box</div>
-        <div class="inline-block-box">120px box</div>
-        <div class="inline-block-box">120px box</div>
+        <div class="inline-block-box">120px box <span class="meta">inline-block</span></div>
+        <div class="inline-block-box">120px box <span class="meta">width applies</span></div>
+        <div class="inline-block-box">120px box <span class="meta">still inline flow</span></div>
       </div>
     </section>
   </main>
