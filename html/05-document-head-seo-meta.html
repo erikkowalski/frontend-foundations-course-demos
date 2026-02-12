@@ -12,11 +12,12 @@
   <!-- Meta description is commonly used as search snippet text -->
   <meta name="description" content="Teaching demo showing practical head tags for SEO, social previews, and metadata.">
 
-  <!-- Canonical URL helps search engines understand preferred URL -->
+  <!-- Canonical URL says: "if this content appears at multiple URLs, index this one as the primary version." -->
+  <!-- Example duplicates: query parameters (?ref=...), print views, or both http/https versions. -->
   <link rel="canonical" href="https://example.edu/web-design-comm/demos/head-meta">
 
-  <!-- Favicon (replace with your own icon path in real projects) -->
-  <link rel="icon" href="../assets/images/star-trails.jpg">
+  <!-- Favicon: use a real .ico file for broad browser support -->
+  <link rel="icon" href="../assets/favicon.ico" type="image/x-icon">
 
   <!-- Open Graph tags improve social sharing previews -->
   <meta property="og:title" content="HTML Demo: Head and Meta Tags">
@@ -40,6 +41,37 @@
       background: #f8fafc;
     }
 
+    .skip-link {
+      position: absolute;
+      left: 0.75rem;
+      top: 0;
+      transform: translateY(-140%);
+      background: #111827;
+      color: #ffffff;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0 0 8px 8px;
+      text-decoration: none;
+      z-index: 1000;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    a:focus-visible {
+      outline: 3px solid #0f766e;
+      outline-offset: 2px;
+    }
+
+    .callout {
+      margin: 0.75rem 0 1rem;
+      padding: 0.75rem 0.9rem;
+      border-left: 4px solid #0f766e;
+      background: #ccfbf1;
+      border-radius: 0.4rem;
+      font-weight: 600;
+    }
+
     section {
       margin: 1rem 0;
       padding: 1rem;
@@ -57,34 +89,40 @@
   <script src="../assets/module-nav.js" defer></script>
 </head>
 <body>
-  <h1>Document Head, SEO, and Meta Tags</h1>
-  <p>
-    Most of this lesson is in the <code>&lt;head&gt;</code>. Open this file in your editor and inspect the head comments.
-  </p>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <section>
-    <h2>Core Tags to Always Include</h2>
-    <ul>
-      <li><code>&lt;meta charset="UTF-8"&gt;</code> for character encoding</li>
-      <li><code>&lt;meta name="viewport"...&gt;</code> for mobile behavior</li>
-      <li><code>&lt;title&gt;</code> for tab and search context</li>
-      <li><code>meta description</code> for search snippet quality</li>
-    </ul>
-  </section>
+  <main id="main-content">
+    <h1>Document Head, SEO, and Meta Tags</h1>
+    <p>
+      Most of this lesson is in the <code>&lt;head&gt;</code>. Open this file in your editor and inspect the head comments.
+    </p>
+    <p class="callout">Your goal: write accurate metadata so search engines and social previews represent your project clearly.</p>
 
-  <section>
-    <h2>Social Preview Tags</h2>
-    <p>Open Graph tags control how a link preview appears when shared in many apps/platforms.</p>
-    <p>Real project tip: use an absolute URL for <code>og:image</code>.</p>
-  </section>
+    <section>
+      <h2>Core Tags to Always Include</h2>
+      <ul>
+        <li><code>&lt;meta charset="UTF-8"&gt;</code> for character encoding</li>
+        <li><code>&lt;meta name="viewport"...&gt;</code> for mobile behavior</li>
+        <li><code>&lt;title&gt;</code> for tab and search context</li>
+        <li><code>meta description</code> for search snippet quality</li>
+      </ul>
+      <p><strong>Canonical quick rule:</strong> if one page can be reached by more than one URL, set <code>rel="canonical"</code> to the URL you want search engines to treat as the main page.</p>
+    </section>
 
-  <section>
-    <h2>Class Exercise</h2>
-    <ol>
-      <li>Change the title and description to match your own project topic.</li>
-      <li>Replace canonical URL with your final site URL.</li>
-      <li>Replace OG image with a project preview image.</li>
-    </ol>
-  </section>
+    <section>
+      <h2>Social Preview Tags</h2>
+      <p>Open Graph tags control how a link preview appears when shared in many apps/platforms.</p>
+      <p>Real project tip: use an absolute URL for <code>og:image</code>.</p>
+    </section>
+
+    <section>
+      <h2>Class Exercise</h2>
+      <ol>
+        <li>Change the title and description to match your own project topic.</li>
+        <li>Replace canonical URL with your final site URL.</li>
+        <li>Replace OG image with a project preview image.</li>
+      </ol>
+    </section>
+  </main>
 </body>
 </html>

@@ -17,6 +17,37 @@
       background: #f8fafc;
     }
 
+    .skip-link {
+      position: absolute;
+      left: 0.75rem;
+      top: 0;
+      transform: translateY(-140%);
+      background: #111827;
+      color: #ffffff;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0 0 8px 8px;
+      text-decoration: none;
+      z-index: 1000;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    a:focus-visible {
+      outline: 3px solid #0f766e;
+      outline-offset: 2px;
+    }
+
+    .callout {
+      margin: 0.75rem 0 0;
+      padding: 0.75rem 0.9rem;
+      border-left: 4px solid #0f766e;
+      background: #ccfbf1;
+      border-radius: 0.4rem;
+      font-weight: 600;
+    }
+
     header,
     main,
     footer {
@@ -56,10 +87,13 @@
   <script src="../assets/module-nav.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
   <!-- Pattern: site header + navigation -->
   <header>
     <h1>Semantic Page Patterns</h1>
     <p>This demo shows common semantic structures for portfolio/project pages.</p>
+    <p class="callout">Your goal: choose the right semantic container for each content block before you style the layout.</p>
     <nav aria-label="Primary">
       <ul>
         <li><a href="#featured">Featured</a></li>
@@ -69,7 +103,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main-content">
     <!-- Pattern: featured work cards using article elements -->
     <section id="featured">
       <h2>Featured Work</h2>

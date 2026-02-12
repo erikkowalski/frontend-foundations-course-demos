@@ -18,6 +18,37 @@
       line-height: 1.6;
     }
 
+    .skip-link {
+      position: absolute;
+      left: 0.75rem;
+      top: 0;
+      transform: translateY(-140%);
+      background: #111827;
+      color: #ffffff;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0 0 8px 8px;
+      text-decoration: none;
+      z-index: 1000;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    a:focus-visible {
+      outline: 3px solid #0f766e;
+      outline-offset: 2px;
+    }
+
+    .callout {
+      margin: 0.75rem 0 1rem;
+      padding: 0.75rem 0.9rem;
+      border-left: 4px solid #0f766e;
+      background: #ccfbf1;
+      border-radius: 0.4rem;
+      font-weight: 600;
+    }
+
     code {
       background: #f3f4f6;
       padding: 0.1rem 0.25rem;
@@ -27,7 +58,11 @@
   <script src="../assets/module-nav.js" defer></script>
 </head>
 <body>
-  <h1>Text, Links, and Lists</h1>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <main id="main-content">
+    <h1>Text, Links, and Lists</h1>
+    <p class="callout">Your goal: write meaningful text content and use links and lists that are easy for readers to scan.</p>
 
   <!-- Text semantics: these tags add meaning, not just style -->
   <h2>Text Elements</h2>
@@ -62,11 +97,12 @@
   </ol>
 
   <h3 id="checklist">Description List</h3>
-  <dl>
-    <dt>Semantic HTML</dt>
-    <dd>HTML that describes content meaning.</dd>
-    <dt>Accessibility</dt>
-    <dd>Design and code usable by more people.</dd>
-  </dl>
+    <dl>
+      <dt>Semantic HTML</dt>
+      <dd>HTML that describes content meaning.</dd>
+      <dt>Accessibility</dt>
+      <dd>Design and code usable by more people.</dd>
+    </dl>
+  </main>
 </body>
 </html>

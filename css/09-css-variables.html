@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Demo 09 - CSS Variables</title>
+  <!-- Inter webfont from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="lesson.css">
+  <style>
+    .code-sample {
+      margin: 0;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 8px;
+      padding: 0.8rem;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+
+    .token-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .token-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 0.75rem;
+    }
+
+    .swatch {
+      margin-top: 0.5rem;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+    }
+
+    .swatch-bg {
+      background: var(--bg);
+    }
+
+    .swatch-ink {
+      background: var(--ink);
+      border-color: #0f172a;
+    }
+
+    .swatch-line {
+      background: #ffffff;
+      border-color: var(--line);
+      border-width: 3px;
+    }
+
+    .swatch-accent {
+      background: var(--accent);
+      border-color: #0f766e;
+    }
+
+    .demo-ui {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .demo-panel {
+      border: 1px solid var(--panel-line, var(--line));
+      border-radius: 8px;
+      background: var(--panel-bg, var(--card));
+      color: var(--panel-ink, var(--ink));
+      padding: 0.85rem;
+    }
+
+    .demo-action {
+      display: inline-block;
+      border: 0;
+      border-radius: 8px;
+      background: var(--action-bg, var(--accent));
+      color: var(--action-ink, #ffffff);
+      padding: 0.45rem 0.75rem;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .scope-wrap {
+      display: grid;
+      gap: 0.75rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .theme-blue {
+      --panel-bg: #eff6ff;
+      --panel-line: #93c5fd;
+      --panel-ink: #1e3a8a;
+      --action-bg: #2563eb;
+    }
+
+    .theme-green {
+      --panel-bg: #f0fdf4;
+      --panel-line: #86efac;
+      --panel-ink: #14532d;
+      --action-bg: #16a34a;
+    }
+
+    .fallback-box {
+      border: 1px dashed var(--missing-line, #94a3b8);
+      color: var(--missing-ink, #334155);
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 0.75rem;
+    }
+  </style>
+  <script src="../assets/module-nav.js" defer></script>
+</head>
+<body>
+  <main class="stack">
+    <h1>CSS Variables (Custom Properties)</h1>
+    <p class="hint">Use this lesson when setting up shared design tokens for your project styles.</p>
+    <p class="callout">Your goal: define reusable variables once, apply them across components, and override them intentionally by scope when needed.</p>
+
+    <section class="card stack">
+      <h2>1) Define Shared Tokens in <code>:root</code></h2>
+      <ul class="explain-list">
+        <li>Put project-wide tokens in <code>:root</code> so any selector can access them.</li>
+        <li>Name tokens by purpose, not by one specific component.</li>
+        <li>Use these tokens for colors, spacing, and any values repeated across files.</li>
+      </ul>
+      <pre class="code-sample"><code>:root {
+  --bg: #f8fafc;
+  --ink: #111827;
+  --line: #d1d5db;
+  --accent: #0f766e;
+}</code></pre>
+      <div class="token-grid">
+        <article class="token-card">
+          <strong><code>--bg</code></strong>
+          <span class="meta">Background token</span>
+          <div class="swatch swatch-bg"></div>
+        </article>
+        <article class="token-card">
+          <strong><code>--ink</code></strong>
+          <span class="meta">Primary text token</span>
+          <div class="swatch swatch-ink"></div>
+        </article>
+        <article class="token-card">
+          <strong><code>--line</code></strong>
+          <span class="meta">Border/divider token</span>
+          <div class="swatch swatch-line"></div>
+        </article>
+        <article class="token-card">
+          <strong><code>--accent</code></strong>
+          <span class="meta">Action/focus token</span>
+          <div class="swatch swatch-accent"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="card stack">
+      <h2>2) Use Tokens with <code>var()</code></h2>
+      <ul class="explain-list">
+        <li>Reference a token with <code>var(--token-name)</code> inside any declaration.</li>
+        <li>This keeps component styles consistent and easier to update later.</li>
+      </ul>
+      <pre class="code-sample"><code>body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.panel {
+  border: 1px solid var(--line);
+}
+
+.button-primary {
+  background: var(--accent);
+}</code></pre>
+      <div class="demo-ui">
+        <article class="demo-panel">
+          Reusing tokens keeps visual styles consistent across all components.
+          <span class="meta">Uses <code>--panel-bg</code>/<code>--panel-line</code> defaults to root tokens.</span>
+        </article>
+        <a href="#" class="demo-action">Primary Action</a>
+      </div>
+    </section>
+
+    <section class="card stack">
+      <h2>3) Override Tokens by Scope</h2>
+      <ul class="explain-list">
+        <li>Variables cascade, so you can redefine tokens on a section, card, or page wrapper.</li>
+        <li>This lets you create alternate themes without rewriting component CSS.</li>
+      </ul>
+      <pre class="code-sample"><code>.theme-green {
+  --panel-bg: #f0fdf4;
+  --panel-line: #86efac;
+  --action-bg: #16a34a;
+}</code></pre>
+      <div class="scope-wrap">
+        <section class="theme-blue demo-ui">
+          <article class="demo-panel">
+            Same markup, blue-scoped variables.
+            <span class="meta">Local override with <code>.theme-blue</code>.</span>
+          </article>
+          <a href="#" class="demo-action">Action</a>
+        </section>
+        <section class="theme-green demo-ui">
+          <article class="demo-panel">
+            Same markup, green-scoped variables.
+            <span class="meta">Local override with <code>.theme-green</code>.</span>
+          </article>
+          <a href="#" class="demo-action">Action</a>
+        </section>
+      </div>
+    </section>
+
+    <section class="card stack">
+      <h2>4) Use Fallback Values for Safety</h2>
+      <ul class="explain-list">
+        <li>If a token may be missing, add a fallback value in <code>var()</code>.</li>
+        <li>Fallback syntax: <code>var(--token-name, fallback-value)</code>.</li>
+      </ul>
+      <pre class="code-sample"><code>.message {
+  color: var(--missing-ink, #334155);
+  border-color: var(--missing-line, #94a3b8);
+}</code></pre>
+      <p class="fallback-box">
+        This box uses fallback values because <code>--missing-ink</code> and <code>--missing-line</code> are not defined.
+      </p>
+    </section>
+
+    <section class="card stack">
+      <h2>Quick Self-Check</h2>
+      <ul class="explain-list">
+        <li>Can you define global tokens in <code>:root</code> before writing component rules?</li>
+        <li>Can you explain when to use global tokens vs scoped overrides?</li>
+        <li>Can you add a fallback value where token definitions may be missing?</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

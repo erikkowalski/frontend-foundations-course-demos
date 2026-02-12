@@ -13,8 +13,31 @@
     /* Light visual styles to make structural regions easy to see */
     body {
       margin: 0;
+      background: #f8fafc;
       font-family: "Inter", Arial, Helvetica, sans-serif;
       line-height: 1.5;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 0.75rem;
+      top: 0;
+      transform: translateY(-140%);
+      background: #111827;
+      color: #ffffff;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0 0 8px 8px;
+      text-decoration: none;
+      z-index: 1000;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    a:focus-visible {
+      outline: 3px solid #0f766e;
+      outline-offset: 2px;
     }
 
     header,
@@ -35,6 +58,15 @@
       background: #f3f4f6;
     }
 
+    .callout {
+      margin: 0.75rem 0 0;
+      padding: 0.75rem 0.9rem;
+      border-left: 4px solid #0f766e;
+      background: #ccfbf1;
+      border-radius: 0.4rem;
+      font-weight: 600;
+    }
+
     .layout {
       display: grid;
       grid-template-columns: 2fr 1fr;
@@ -44,10 +76,13 @@
   <script src="../assets/module-nav.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
   <!-- header: intro content for the page -->
   <header>
     <h1>Semantic Structure Demo</h1>
     <p>Page-level tags communicate meaning before any styling.</p>
+    <p class="callout">Your goal: structure this page with semantic tags first, then style it with CSS later.</p>
   </header>
 
   <!-- nav: major site/page navigation -->
@@ -60,7 +95,7 @@
   <!-- wrapper div used only for layout; semantic content is inside -->
   <div class="layout">
     <!-- main: primary content of the page -->
-    <main>
+    <main id="main-content">
       <!-- article: standalone unit of content -->
       <article>
         <h2>Article Title</h2>

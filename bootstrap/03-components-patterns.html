@@ -16,6 +16,15 @@
       background: #f8fafc;
     }
 
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: 3px solid #0f766e;
+      outline-offset: 2px;
+    }
+
     .callout {
       border-left: 4px solid #6f42c1;
       background: #f3eefc;
@@ -37,6 +46,34 @@
       font-size: 0.78rem;
       color: #475569;
       margin-top: 0.25rem;
+    }
+
+    .kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #64748b;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-card {
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .code-sample {
+      margin: 0.75rem 0 0;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 8px;
+      padding: 0.75rem;
+      overflow-x: auto;
+      font-size: 0.84rem;
+      line-height: 1.45;
     }
   </style>
   <script src="../assets/module-nav.js" defer></script>
@@ -66,6 +103,29 @@
       <li><strong>Cards</strong> package image, text, and actions for repeatable content items.</li>
       <li><strong>Accordion + form controls</strong> introduce interactive and input components.</li>
     </ul>
+
+    <section class="section-card">
+      <p class="kicker mb-2">How to use this module</p>
+      <ul class="explain-list mb-3">
+        <li>Use this page to practice composition, not isolated components.</li>
+        <li>Decide content hierarchy first, then assign the right component to each section.</li>
+        <li>Keep spacing, typography, and button styles consistent across all component blocks.</li>
+      </ul>
+      <p class="mb-0"><strong>Student workflow:</strong> build nav first, then content blocks, then form input area.</p>
+    </section>
+
+    <section class="section-card">
+      <h2 class="h5 mb-2">Copy-Ready Composition Pattern</h2>
+      <p class="mb-2">Use this scaffold when you start a new Bootstrap content page.</p>
+      <pre class="code-sample"><code>&lt;nav class="navbar navbar-expand-lg bg-body-tertiary"&gt;...&lt;/nav&gt;
+&lt;main class="container py-4"&gt;
+  &lt;div class="row g-3"&gt;
+    &lt;section class="col-12 col-md-6 col-lg-4"&gt;Card&lt;/section&gt;
+    &lt;section class="col-12 col-md-6 col-lg-4"&gt;Accordion&lt;/section&gt;
+    &lt;section class="col-12 col-lg-4"&gt;Form&lt;/section&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+    </section>
 
     <!-- Grid layout for three different component blocks -->
     <div class="row g-3">
@@ -105,8 +165,9 @@
 
       <div class="col-12 col-lg-4">
         <!-- Form controls styled with Bootstrap classes -->
-        <form class="border rounded p-3">
+        <form class="border rounded p-3" action="#" method="post">
           <h2 class="h5">Contact Form</h2>
+          <p class="small text-body-secondary mb-3">Student note: This is a front-end demo form. The send button is not wired to a live endpoint.</p>
           <div class="mb-3">
             <label class="form-label" for="email">Email</label>
             <input class="form-control" id="email" type="email" placeholder="name@example.com">
@@ -120,6 +181,15 @@
         </form>
       </div>
     </div>
+
+    <section class="section-card mt-3 mb-0">
+      <h2 class="h5 mb-2">Quick Self-Check</h2>
+      <ul class="explain-list mb-0">
+        <li>Can you explain why each component belongs in its current column position?</li>
+        <li>Do your headings, button labels, and actions read clearly for a student user?</li>
+        <li>Did you keep component spacing consistent using Bootstrap utilities instead of ad-hoc CSS?</li>
+      </ul>
+    </section>
   </main>
 
   <!-- JS bundle required for collapse/accordion interactions -->

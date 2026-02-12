@@ -19,6 +19,37 @@
       background: #f8fafc;
     }
 
+    .skip-link {
+      position: absolute;
+      left: 0.75rem;
+      top: 0;
+      transform: translateY(-140%);
+      background: #111827;
+      color: #ffffff;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0 0 8px 8px;
+      text-decoration: none;
+      z-index: 1000;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    a:focus-visible {
+      outline: 3px solid #0f766e;
+      outline-offset: 2px;
+    }
+
+    .callout {
+      margin: 0.75rem 0 1rem;
+      padding: 0.75rem 0.9rem;
+      border-left: 4px solid #0f766e;
+      background: #ccfbf1;
+      border-radius: 0.4rem;
+      font-weight: 600;
+    }
+
     section {
       margin: 1rem 0;
       padding: 1rem;
@@ -48,52 +79,57 @@
   <script src="../assets/module-nav.js" defer></script>
 </head>
 <body>
-  <h1>Debugging HTML</h1>
-  <p>This file teaches students what to check first when markup behaves unexpectedly.</p>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <section class="bad">
-    <h2>Common HTML Mistakes</h2>
-    <ul>
-      <li>Broken nesting (for example, placing block tags inside inline-only contexts).</li>
-      <li>Duplicate <code>id</code> values used on multiple elements.</li>
-      <li>Missing closing tags that cause layout "drift".</li>
-      <li>Broken links or wrong relative image paths.</li>
-      <li>Skipping label + input association in forms.</li>
-    </ul>
-  </section>
+  <main id="main-content">
+    <h1>Debugging HTML</h1>
+    <p>This file teaches you what to check first when markup behaves unexpectedly.</p>
+    <p class="callout">Your goal: use a repeatable debug checklist so you can isolate and fix HTML issues faster.</p>
 
-  <section>
-    <h2>Example: Broken vs Correct</h2>
-    <h3>Broken Pattern</h3>
-    <!-- Use escaped code so students can read errors without breaking this page -->
-    <pre><code>&lt;ul&gt;
+    <section class="bad">
+      <h2>Common HTML Mistakes</h2>
+      <ul>
+        <li>Broken nesting (for example, placing block tags inside inline-only contexts).</li>
+        <li>Duplicate <code>id</code> values used on multiple elements.</li>
+        <li>Missing closing tags that cause layout "drift".</li>
+        <li>Broken links or wrong relative image paths.</li>
+        <li>Skipping label + input association in forms.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Example: Broken vs Correct</h2>
+      <h3>Broken Pattern</h3>
+      <!-- Use escaped code so you can read errors without breaking this page -->
+      <pre><code>&lt;ul&gt;
   &lt;li&gt;First item
   &lt;li&gt;Second item
 &lt;/div&gt;</code></pre>
 
-    <h3>Correct Pattern</h3>
-    <pre><code>&lt;ul&gt;
+      <h3>Correct Pattern</h3>
+      <pre><code>&lt;ul&gt;
   &lt;li&gt;First item&lt;/li&gt;
   &lt;li&gt;Second item&lt;/li&gt;
 &lt;/ul&gt;</code></pre>
-  </section>
+    </section>
 
-  <section class="good">
-    <h2>Debug Checklist</h2>
-    <ol>
-      <li>Validate structure with the <a href="https://validator.w3.org/" target="_blank" rel="noopener noreferrer">W3C Validator</a>.</li>
-      <li>Inspect element tree in browser DevTools.</li>
-      <li>Check file paths and filenames (including uppercase/lowercase).</li>
-      <li>Search for duplicate IDs.</li>
-      <li>Confirm heading order and landmark tags still make sense.</li>
-    </ol>
-  </section>
+    <section class="good">
+      <h2>Debug Checklist</h2>
+      <ol>
+        <li>Validate structure with the <a href="https://validator.w3.org/" target="_blank" rel="noopener noreferrer">W3C Validator</a>.</li>
+        <li>Inspect element tree in browser DevTools.</li>
+        <li>Check file paths and filenames (including uppercase/lowercase).</li>
+        <li>Search for duplicate IDs.</li>
+        <li>Confirm heading order and landmark tags still make sense.</li>
+      </ol>
+    </section>
 
-  <section>
-    <h2>Class Exercise</h2>
-    <p>
-      Create three deliberate HTML mistakes in a copy of one demo file, then fix each one and document what changed.
-    </p>
-  </section>
+    <section>
+      <h2>Class Exercise</h2>
+      <p>
+        Create three deliberate HTML mistakes in a copy of one demo file, then fix each one and document what changed.
+      </p>
+    </section>
+  </main>
 </body>
 </html>

@@ -23,7 +23,8 @@
         { file: "05-positioning-models.html", short: "05", title: "Positioning Models" },
         { file: "06-flexbox-deep-dive.html", short: "06", title: "Flexbox Deep Dive" },
         { file: "07-grid-deep-dive.html", short: "07", title: "Grid Deep Dive" },
-        { file: "08-layout-patterns.html", short: "08", title: "Layout Patterns" }
+        { file: "08-layout-patterns.html", short: "08", title: "Layout Patterns" },
+        { file: "09-css-variables.html", short: "09", title: "CSS Variables" }
       ]
     },
     bootstrap: {

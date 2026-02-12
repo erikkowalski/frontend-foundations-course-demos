@@ -18,6 +18,41 @@
       color: #111827;
     }
 
+    .skip-link {
+      position: absolute;
+      left: 0.75rem;
+      top: 0;
+      transform: translateY(-140%);
+      background: #111827;
+      color: #ffffff;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0 0 8px 8px;
+      text-decoration: none;
+      z-index: 1000;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: 3px solid #0f766e;
+      outline-offset: 2px;
+    }
+
+    .callout {
+      margin: 0.75rem 0 1rem;
+      padding: 0.75rem 0.9rem;
+      border-left: 4px solid #0f766e;
+      background: #ccfbf1;
+      border-radius: 0.4rem;
+      font-weight: 600;
+    }
+
     form {
       border: 1px solid #d1d5db;
       border-radius: 10px;
@@ -45,6 +80,11 @@
       margin-top: 0.25rem;
     }
 
+    label {
+      display: inline-block;
+      font-weight: 600;
+    }
+
     .hint {
       color: #4b5563;
       font-size: 0.9rem;
@@ -53,79 +93,85 @@
   <script src="../assets/module-nav.js" defer></script>
 </head>
 <body>
-  <h1>Forms Deep Dive</h1>
-  <p>Use this file to teach input types, grouping, validation attributes, and accessible labels.</p>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- action="#" keeps the exercise local so students can test without a backend -->
-  <form action="#" method="post">
-    <!-- Group contact fields together -->
-    <fieldset>
-      <legend>Contact Info</legend>
+  <main id="main-content">
+    <h1>Forms Deep Dive</h1>
+    <p>Use this file to practice input types, grouping, validation attributes, and accessible labels.</p>
+    <p class="callout">Your goal: build forms that are clear to complete, valid to submit, and accessible by keyboard and screen reader.</p>
+    <p class="callout">Student note: This lesson form is front-end only. Submit and reset buttons demonstrate UI behavior and are not connected to backend processing.</p>
 
-      <div class="row">
-        <label for="full-name">Full Name</label><br>
-        <input id="full-name" name="full_name" type="text" minlength="2" required>
-      </div>
+    <!-- action="#" keeps the exercise local so you can test without a backend -->
+    <form action="#" method="post">
+      <!-- Group contact fields together -->
+      <fieldset>
+        <legend>Contact Info</legend>
 
-      <div class="row">
-        <label for="email">Email</label><br>
-        <input id="email" name="email" type="email" required>
-      </div>
+        <div class="row">
+          <label for="full-name">Full Name</label>
+          <input id="full-name" name="full_name" type="text" minlength="2" required>
+        </div>
 
-      <div class="row">
-        <label for="portfolio-url">Portfolio URL</label><br>
-        <input id="portfolio-url" name="portfolio_url" type="url" placeholder="https://">
-      </div>
+        <div class="row">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required>
+        </div>
 
-      <div class="row">
-        <label for="phone">Phone (10 digits)</label><br>
-        <input id="phone" name="phone" type="tel" pattern="[0-9]{10}">
-        <div class="hint">Pattern enforces 10 numeric digits only.</div>
-      </div>
-    </fieldset>
+        <div class="row">
+          <label for="portfolio-url">Portfolio URL</label>
+          <input id="portfolio-url" name="portfolio_url" type="url" placeholder="https://">
+        </div>
 
-    <!-- Group project-specific fields together -->
-    <fieldset>
-      <legend>Project Check-In</legend>
+        <div class="row">
+          <label for="phone">Phone (10 digits)</label>
+          <input id="phone" name="phone" type="tel" pattern="[0-9]{10}">
+          <div class="hint">Pattern enforces 10 numeric digits only.</div>
+        </div>
+      </fieldset>
 
-      <div class="row">
-        <label for="stage">Current Stage</label><br>
-        <select id="stage" name="stage">
-          <option value="wireframes">Wireframes</option>
-          <option value="mockups">Mockups</option>
-          <option value="prototype">Prototype</option>
-        </select>
-      </div>
+      <!-- Group project-specific fields together -->
+      <fieldset>
+        <legend>Project Check-In</legend>
 
-      <div class="row">
-        <label for="review-date">Crit Date</label><br>
-        <input id="review-date" name="review_date" type="date">
-      </div>
+        <div class="row">
+          <label for="stage">Current Stage</label>
+          <select id="stage" name="stage">
+            <option value="wireframes">Wireframes</option>
+            <option value="mockups">Mockups</option>
+            <option value="prototype">Prototype</option>
+          </select>
+        </div>
 
-      <div class="row">
-        <label for="confidence">Confidence Level (0-10)</label><br>
-        <input id="confidence" name="confidence" type="range" min="0" max="10" value="6">
-      </div>
+        <div class="row">
+          <label for="review-date">Crit Date</label>
+          <input id="review-date" name="review_date" type="date">
+        </div>
 
-      <div class="row">
-        <span>Need instructor feedback this week?</span><br>
-        <!-- Radio inputs share name so only one can be selected -->
-        <label><input type="radio" name="feedback_needed" value="yes" required> Yes</label>
-        <label><input type="radio" name="feedback_needed" value="no"> No</label>
-      </div>
+        <div class="row">
+          <label for="confidence">Confidence Level (0-10)</label>
+          <input id="confidence" name="confidence" type="range" min="0" max="10" value="6">
+        </div>
 
-      <div class="row">
-        <label><input type="checkbox" name="assets_ready"> I have all image/text assets prepared</label>
-      </div>
+        <div class="row">
+          <span>Need feedback on this project this week?</span><br>
+          <!-- Radio inputs share name so only one can be selected -->
+          <label><input type="radio" name="feedback_needed" value="yes" required> Yes</label>
+          <label><input type="radio" name="feedback_needed" value="no"> No</label>
+        </div>
 
-      <div class="row">
-        <label for="notes">Notes for Critique</label><br>
-        <textarea id="notes" name="notes" rows="4"></textarea>
-      </div>
-    </fieldset>
+        <div class="row">
+          <label><input type="checkbox" name="assets_ready"> I have all image/text assets prepared</label>
+        </div>
 
-    <button type="submit">Submit Form</button>
-    <button type="reset">Reset Form</button>
-  </form>
+        <div class="row">
+          <label for="notes">Notes for Critique</label>
+          <textarea id="notes" name="notes" rows="4"></textarea>
+        </div>
+      </fieldset>
+
+      <button type="submit">Submit Form</button>
+      <button type="reset">Reset Form</button>
+    </form>
+  </main>
 </body>
 </html>

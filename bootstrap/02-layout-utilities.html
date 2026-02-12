@@ -16,6 +16,15 @@
       background: #f8fafc;
     }
 
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: 3px solid #0f766e;
+      outline-offset: 2px;
+    }
+
     .callout {
       border-left: 4px solid #198754;
       background: #e9f7ef;
@@ -38,6 +47,56 @@
       color: #475569;
       margin-top: 0.25rem;
     }
+
+    .section-card {
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .demo-row {
+      background: #e2e8f0;
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+      padding: 0.5rem;
+    }
+
+    .demo-col {
+      min-height: 64px;
+      border: 1px solid #93c5fd;
+      border-radius: 8px;
+      background: #dbeafe;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.9rem;
+      padding: 0.5rem;
+      font-weight: 600;
+    }
+
+    .code-sample {
+      margin: 0.75rem 0 0;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 8px;
+      padding: 0.75rem;
+      overflow-x: auto;
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    .kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #64748b;
+      margin-bottom: 0.35rem;
+    }
   </style>
   <script src="../assets/module-nav.js" defer></script>
 </head>
@@ -50,18 +109,102 @@
   </header>
 
   <main class="container">
-    <p class="callout">Your goal: combine Bootstrap’s grid system with utility classes so you can build page layout quickly.</p>
-    <ul class="explain-list my-3">
+    <p class="callout">Your goal: use <code>.row</code>, <code>.col</code>, responsive <code>col-*</code> classes, and spacing utilities to build layouts quickly.</p>
+    <ul class="explain-list my-3 mb-4">
       <li><strong><code>.row</code> + <code>.col-*</code></strong> define responsive columns.</li>
-      <li><strong><code>.g-3</code></strong> adds consistent gutter spacing between grid columns/rows.</li>
-      <li><strong>Utility classes</strong> like <code>.p-3</code>, <code>.rounded</code>, and <code>.bg-light</code> control look without custom CSS.</li>
+      <li><strong><code>.col</code></strong> automatically creates equal-width columns inside a row.</li>
+      <li><strong><code>.g-*</code>, <code>.gx-*</code>, <code>.gy-*</code></strong> control column spacing (gutters).</li>
+      <li><strong>Utility classes</strong> like <code>.p-3</code>, <code>.mb-3</code>, and <code>.rounded</code> style spacing without custom CSS.</li>
     </ul>
 
-    <!-- Grid system: .row + .col-* controls responsive columns -->
+    <section class="section-card">
+      <p class="kicker mb-2">How to use this module</p>
+      <ul class="explain-list mb-3">
+        <li>Start with section 1 and 2 to confirm your row/column mental model.</li>
+        <li>Use section 3 to practice breakpoint decisions (<code>col-md-*</code>, <code>col-lg-*</code>).</li>
+        <li>Use section 4 to tune spacing with gutter utilities before writing custom CSS.</li>
+      </ul>
+      <p class="mb-0"><strong>Student workflow:</strong> Choose layout structure first, then add spacing and visual polish utilities.</p>
+    </section>
+
+    <section class="section-card">
+      <h2 class="h5">1) Grid Basics: Container, Row, Column</h2>
+      <ul class="explain-list">
+        <li><code>.container</code> gives your content a centered max width and horizontal padding.</li>
+        <li><code>.row</code> creates a horizontal group for columns.</li>
+        <li>Columns live inside rows. A row is based on 12 total grid units.</li>
+      </ul>
+      <pre class="code-sample"><code>&lt;div class="container"&gt;
+  &lt;div class="row g-3"&gt;
+    &lt;div class="col-12 col-md-8"&gt;Main&lt;/div&gt;
+    &lt;div class="col-12 col-md-4"&gt;Sidebar&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </section>
+
+    <section class="section-card">
+      <h2 class="h5">2) Equal Columns with <code>.col</code></h2>
+      <p class="mb-2">When every item uses <code>.col</code>, Bootstrap splits the row into equal widths automatically.</p>
+      <div class="row g-2 demo-row">
+        <div class="col"><div class="demo-col">.col</div></div>
+        <div class="col"><div class="demo-col">.col</div></div>
+        <div class="col"><div class="demo-col">.col</div></div>
+      </div>
+      <p class="meta">All columns are equal width because each one uses the same <code>.col</code> class.</p>
+    </section>
+
+    <section class="section-card">
+      <h2 class="h5">3) Responsive <code>col-*</code> Classes</h2>
+      <p class="mb-2">Use breakpoint prefixes to change layout as screen size grows.</p>
+      <div class="row g-2 demo-row mb-2">
+        <div class="col-12 col-md-8">
+          <div class="demo-col">.col-12 .col-md-8</div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="demo-col">.col-12 .col-md-4</div>
+        </div>
+      </div>
+      <p class="meta">Mobile: each column is full width. Medium and up: 8/4 split.</p>
+
+      <div class="row g-2 demo-row mt-3">
+        <div class="col-6 col-lg-3"><div class="demo-col">.col-6 .col-lg-3</div></div>
+        <div class="col-6 col-lg-3"><div class="demo-col">.col-6 .col-lg-3</div></div>
+        <div class="col-6 col-lg-3"><div class="demo-col">.col-6 .col-lg-3</div></div>
+        <div class="col-6 col-lg-3"><div class="demo-col">.col-6 .col-lg-3</div></div>
+      </div>
+      <p class="meta">Small screens: 2 columns per row. Large screens: 4 columns per row.</p>
+    </section>
+
+    <section class="section-card">
+      <h2 class="h5">4) Column Spacing Utilities (<code>g</code>, <code>gx</code>, <code>gy</code>)</h2>
+      <div class="row g-3">
+        <div class="col-12 col-lg-6">
+          <h3 class="h6 mb-2">No gutter spacing: <code>.g-0</code></h3>
+          <div class="row g-0 demo-row">
+            <div class="col-6"><div class="demo-col">A</div></div>
+            <div class="col-6"><div class="demo-col">B</div></div>
+          </div>
+        </div>
+        <div class="col-12 col-lg-6">
+          <h3 class="h6 mb-2">Separate X/Y spacing: <code>.gx-4 .gy-2</code></h3>
+          <div class="row gx-4 gy-2 demo-row">
+            <div class="col-6"><div class="demo-col">A</div></div>
+            <div class="col-6"><div class="demo-col">B</div></div>
+            <div class="col-6"><div class="demo-col">C</div></div>
+            <div class="col-6"><div class="demo-col">D</div></div>
+          </div>
+        </div>
+      </div>
+      <p class="meta">
+        Use <code>g-*</code> for both directions, <code>gx-*</code> for horizontal gutters only, and <code>gy-*</code> for vertical gutters only.
+      </p>
+    </section>
+
+    <!-- Applied layout example -->
     <section class="row g-3 mb-4">
       <div class="col-12 col-md-8">
         <article class="p-3 border rounded h-100">
-          <h2 class="h5">Main Column</h2>
+          <h2 class="h5">Applied Example: Main Column</h2>
           <p class="mb-0">
             This column spans 12 on mobile, 8 on medium+ screens.
             <span class="meta">Classes: .col-12 .col-md-8</span>
@@ -70,7 +213,7 @@
       </div>
       <div class="col-12 col-md-4">
         <aside class="p-3 border rounded h-100 bg-light">
-          <h2 class="h5">Sidebar</h2>
+          <h2 class="h5">Applied Example: Sidebar</h2>
           <p class="mb-0">
             Spacing and color are utility classes.
             <span class="meta">Classes: .p-3 .border .rounded .bg-light</span>
@@ -79,13 +222,64 @@
       </div>
     </section>
 
-    <!-- Utility "cheat sheet" tokens used above -->
-    <section class="d-flex gap-2 flex-wrap">
-      <span class="badge text-bg-primary">.d-flex</span>
-      <span class="badge text-bg-secondary">.gap-2</span>
-      <span class="badge text-bg-success">.flex-wrap</span>
-      <span class="badge text-bg-warning">.p-3</span>
-      <span class="badge text-bg-info">.rounded</span>
+    <section class="section-card">
+      <h2 class="h5">5) Class Reference: Meaning + Placement</h2>
+      <p class="mb-3">
+        Use this map when reading class lists. For each class, ask:
+        <strong>What does it change?</strong> and <strong>Where should it be applied?</strong>
+      </p>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead>
+            <tr>
+              <th scope="col">Class</th>
+              <th scope="col">What it changes</th>
+              <th scope="col">Where to apply it</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge text-bg-dark">.row</span></td>
+              <td>Creates a horizontal grid wrapper and enables Bootstrap gutters.</td>
+              <td>On the parent element that directly wraps your columns.</td>
+            </tr>
+            <tr>
+              <td><span class="badge text-bg-dark">.col</span></td>
+              <td>Makes an equal-width column.</td>
+              <td>On child elements inside a <code>.row</code>.</td>
+            </tr>
+            <tr>
+              <td><span class="badge text-bg-dark">.col-md-6</span> / <span class="badge text-bg-dark">.col-lg-4</span></td>
+              <td>Sets exact column width at a breakpoint (6/12 or 4/12 grid units).</td>
+              <td>On columns when you want layout to change by screen size.</td>
+            </tr>
+            <tr>
+              <td><span class="badge text-bg-primary">.g-3</span> / <span class="badge text-bg-primary">.gx-4</span> / <span class="badge text-bg-primary">.gy-2</span></td>
+              <td>Controls gutter spacing between columns and rows.</td>
+              <td>Usually on the <code>.row</code> container.</td>
+            </tr>
+            <tr>
+              <td><span class="badge text-bg-primary">.d-flex</span> <span class="badge text-bg-secondary">.gap-2</span> <span class="badge text-bg-success">.flex-wrap</span></td>
+              <td>Turns on flex layout, spacing between items, and wrapping behavior.</td>
+              <td>On layout containers like button rows, toolbars, and tag groups.</td>
+            </tr>
+            <tr>
+              <td><span class="badge text-bg-warning">.p-3</span> <span class="badge text-bg-warning">.mb-3</span> <span class="badge text-bg-info">.rounded</span></td>
+              <td>Adds inner spacing, outer spacing, and corner rounding.</td>
+              <td>On content blocks (cards, panels, boxes) for quick styling polish.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2 class="h5 mb-2">Quick Self-Check</h2>
+      <ul class="explain-list mb-0">
+        <li>Can you explain why every <code>.col*</code> must be inside a <code>.row</code>?</li>
+        <li>Can you describe when you would use <code>.col</code> vs <code>.col-md-6</code>?</li>
+        <li>Can you adjust gutter spacing with <code>.g-*</code>, <code>.gx-*</code>, and <code>.gy-*</code> without custom CSS?</li>
+      </ul>
     </section>
   </main>
 </body>

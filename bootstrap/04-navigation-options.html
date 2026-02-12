@@ -16,6 +16,15 @@
       background: #f8fafc;
     }
 
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: 3px solid #0f766e;
+      outline-offset: 2px;
+    }
+
     .callout {
       border-left: 4px solid #0d6efd;
       background: #e7f1ff;
@@ -38,6 +47,23 @@
       color: #475569;
       margin-top: 0.25rem;
     }
+
+    .kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #64748b;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-card {
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
   </style>
   <script src="../assets/module-nav.js" defer></script>
 </head>
@@ -45,9 +71,19 @@
   <main class="container py-4">
     <header class="mb-4">
       <h1 class="h3">Navigation Options for Multi-Page Sites</h1>
-      <p class="mb-0">Use this as a reference when teams choose a nav style for Project 2.</p>
-      <p class="callout mt-3 mb-0">Your goal: choose one primary nav pattern and one secondary nav pattern with your team, then keep it consistent across every page.</p>
+      <p class="mb-0">Use this reference when you choose a nav style for your project.</p>
+      <p class="callout mt-3 mb-0">Your goal: choose one primary nav pattern and one secondary nav pattern, then keep them consistent across every page.</p>
     </header>
+
+    <section class="section-card">
+      <p class="kicker mb-2">How to use this module</p>
+      <ul class="explain-list mb-3 mt-0">
+        <li>Choose one pattern from section 1, 2, or 4 as your primary site navigation.</li>
+        <li>Use section 3 only for in-page or sub-page navigation, not as your main site nav.</li>
+        <li>Test every nav with keyboard and mobile viewport before you finalize your choice.</li>
+      </ul>
+      <p class="mb-0"><strong>Student workflow:</strong> decide nav structure first, then style choices second.</p>
+    </section>
 
     <section class="mb-5">
       <h2 class="h5">1) Standard Responsive Navbar</h2>
@@ -166,6 +202,15 @@
         </div>
       </div>
       <p class="meta">Classes used: .offcanvas .offcanvas-end .list-group</p>
+    </section>
+
+    <section class="section-card mb-0">
+      <h2 class="h5 mb-2">Quick Self-Check</h2>
+      <ul class="explain-list mt-0 mb-0">
+        <li>Can users reach every primary page from the same nav pattern on each page?</li>
+        <li>Does your mobile behavior remain usable with keyboard and touch input?</li>
+        <li>Did you avoid mixing multiple primary nav styles across your site?</li>
+      </ul>
     </section>
   </main>
 

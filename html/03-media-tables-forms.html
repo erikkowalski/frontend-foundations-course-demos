@@ -18,6 +18,41 @@
       line-height: 1.5;
     }
 
+    .skip-link {
+      position: absolute;
+      left: 0.75rem;
+      top: 0;
+      transform: translateY(-140%);
+      background: #111827;
+      color: #ffffff;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0 0 8px 8px;
+      text-decoration: none;
+      z-index: 1000;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: 3px solid #0f766e;
+      outline-offset: 2px;
+    }
+
+    .callout {
+      margin: 0.75rem 0 1rem;
+      padding: 0.75rem 0.9rem;
+      border-left: 4px solid #0f766e;
+      background: #ccfbf1;
+      border-radius: 0.4rem;
+      font-weight: 600;
+    }
+
     img {
       max-width: 100%;
       height: auto;
@@ -46,78 +81,100 @@
 
     input,
     textarea,
-    button {
+    button,
+    select {
       font: inherit;
       padding: 0.5rem;
       margin-top: 0.25rem;
+    }
+
+    .form-row + .form-row {
+      margin-top: 0.85rem;
+    }
+
+    label {
+      display: inline-block;
+      font-weight: 600;
     }
   </style>
   <script src="../assets/module-nav.js" defer></script>
 </head>
 <body>
-  <h1>Media, Tables, and Forms</h1>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <section>
-    <h2>Media</h2>
-    <!-- figure + figcaption is the semantic pattern for media with a caption -->
-    <figure>
-      <img src="../assets/images/star-trails.jpg" alt="Star trails in the night sky">
-      <figcaption>Example figure with caption.</figcaption>
-    </figure>
-  </section>
+  <main id="main-content">
+    <h1>Media, Tables, and Forms</h1>
+    <p class="callout">Your goal: choose the correct semantic element for each content type: media, tabular data, and form inputs.</p>
 
-  <section>
-    <h2>Table</h2>
-    <!-- Tables are for tabular data (not page layout) -->
-    <table>
-      <caption>Week 4 Crit Checkpoints</caption>
-      <thead>
-        <tr>
-          <th scope="col">Item</th>
-          <th scope="col">Status</th>
-          <th scope="col">Notes</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Mobile mockups</td>
-          <td>In progress</td>
-          <td>Need clearer hierarchy</td>
-        </tr>
-        <tr>
-          <td>Desktop mockups</td>
-          <td>Complete</td>
-          <td>Ready for critique</td>
-        </tr>
-      </tbody>
-    </table>
-  </section>
+    <section>
+      <h2>Media</h2>
+      <!-- figure + figcaption is the semantic pattern for media with a caption -->
+      <figure>
+        <img src="../assets/images/star-trails.jpg" alt="Star trails in the night sky">
+        <figcaption>Example figure with caption.</figcaption>
+      </figure>
+    </section>
 
-  <section>
-    <h2>Form</h2>
-    <!-- action="#" keeps this demo local and non-submitting -->
-    <form action="#" method="post">
-      <!-- fieldset + legend groups related form controls -->
-      <fieldset>
-        <legend>Project Check-In</legend>
+    <section>
+      <h2>Table</h2>
+      <!-- Tables are for tabular data (not page layout) -->
+      <table>
+        <caption>Week 4 Crit Checkpoints</caption>
+        <thead>
+          <tr>
+            <th scope="col">Item</th>
+            <th scope="col">Status</th>
+            <th scope="col">Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Mobile mockups</td>
+            <td>In progress</td>
+            <td>Need clearer hierarchy</td>
+          </tr>
+          <tr>
+            <td>Desktop mockups</td>
+            <td>Complete</td>
+            <td>Ready for critique</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
 
-        <!-- label for/id pairing improves accessibility and click targets -->
-        <label for="student-name">Name</label><br>
-        <input id="student-name" name="student_name" type="text" required><br><br>
+    <section>
+      <h2>Form</h2>
+      <p class="callout">Student note: You are practicing front-end form structure here. Submit is demo-only and does not send data to a backend.</p>
+      <!-- action="#" keeps this demo local and non-submitting -->
+      <form action="#" method="post">
+        <!-- fieldset + legend groups related form controls -->
+        <fieldset>
+          <legend>Project Check-In</legend>
 
-        <label for="project-stage">Current stage</label><br>
-        <select id="project-stage" name="project_stage">
-          <option value="wireframes">Wireframes</option>
-          <option value="mockups">Mockups</option>
-          <option value="prototype">Prototype</option>
-        </select><br><br>
+          <!-- label for/id pairing improves accessibility and click targets -->
+          <div class="form-row">
+            <label for="student-name">Name</label>
+            <input id="student-name" name="student_name" type="text" required>
+          </div>
 
-        <label for="feedback">Feedback request</label><br>
-        <textarea id="feedback" name="feedback" rows="4"></textarea><br><br>
+          <div class="form-row">
+            <label for="project-stage">Current stage</label>
+            <select id="project-stage" name="project_stage">
+              <option value="wireframes">Wireframes</option>
+              <option value="mockups">Mockups</option>
+              <option value="prototype">Prototype</option>
+            </select>
+          </div>
 
-        <button type="submit">Submit</button>
-      </fieldset>
-    </form>
-  </section>
+          <div class="form-row">
+            <label for="feedback">Feedback request</label>
+            <textarea id="feedback" name="feedback" rows="4"></textarea>
+          </div>
+
+          <button type="submit">Submit</button>
+        </fieldset>
+      </form>
+    </section>
+  </main>
 </body>
 </html>

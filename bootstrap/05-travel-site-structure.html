@@ -16,6 +16,15 @@
       background: #f8fafc;
     }
 
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: 3px solid #0f766e;
+      outline-offset: 2px;
+    }
+
     .callout {
       border-left: 4px solid #0dcaf0;
       background: #e8f9fd;
@@ -51,33 +60,132 @@
       background: #f8fafc;
       color: #334155;
     }
+
+    .grid-demo-row {
+      background: #e2e8f0;
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+      padding: 0.5rem;
+    }
+
+    .grid-demo-col {
+      min-height: 56px;
+      border: 1px solid #93c5fd;
+      border-radius: 8px;
+      background: #dbeafe;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.5rem;
+    }
+
+    .code-sample {
+      margin: 0.75rem 0 0;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 8px;
+      padding: 0.75rem;
+      overflow-x: auto;
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    .kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #64748b;
+      margin-bottom: 0.35rem;
+    }
   </style>
   <script src="../assets/module-nav.js" defer></script>
 </head>
 <body>
   <main class="container py-4">
     <header class="mb-4">
-      <h1 class="h3">Travel Site Structure Patterns</h1>
-      <p class="mb-0">These are simple Bootstrap blueprints teams can adapt for Project 2.</p>
+      <h1 class="h3">Flexible Site Structure Patterns</h1>
+      <p class="mb-0">Use these Bootstrap blueprints as adaptable page frameworks for many project directions.</p>
       <p class="callout mt-3 mb-0">Your goal: map page purpose first, then assign components and columns to each area.</p>
     </header>
 
     <section class="card mb-4">
       <div class="card-body">
-        <h2 class="h5">Pattern A: Home Page</h2>
-        <p class="small text-body-secondary">Your goal: introduce brand, featured destinations, and a clear call-to-action.</p>
+        <p class="kicker mb-2">How to use this module</p>
+        <ul class="explain-list mt-0 mb-3">
+          <li>Pick one pattern as your starting page and adapt it to your specific project goals.</li>
+          <li>Reuse shared components (nav, footer, cards) so all pages feel consistent.</li>
+          <li>Use this page for structural planning before visual styling details.</li>
+        </ul>
+        <p class="mb-0"><strong>Student workflow:</strong> structure page sections first, then fill sections with real content and media.</p>
+      </div>
+    </section>
+
+    <section class="card mb-4">
+      <div class="card-body">
+        <h2 class="h5">Grid System Quick Primer</h2>
         <ul class="explain-list">
-          <li>Hero section establishes message and CTA.</li>
-          <li>Featured cards preview deeper pages.</li>
+          <li>Use <code>.row</code> to create a horizontal grid group.</li>
+          <li>Use <code>.col</code> for equal columns, or <code>col-*</code> classes for fixed spans.</li>
+          <li>Use <code>.g-*</code>, <code>.gx-*</code>, and <code>.gy-*</code> to control column spacing (gutters).</li>
         </ul>
 
-        <!-- Home page skeleton -->
+        <pre class="code-sample"><code>&lt;div class="row g-3"&gt;
+  &lt;div class="col-12 col-md-8"&gt;Main&lt;/div&gt;
+  &lt;div class="col-12 col-md-4"&gt;Sidebar&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+        <div class="row g-3 mt-1">
+          <div class="col-12 col-lg-4">
+            <h3 class="h6 mb-2">Equal columns with <code>.col</code></h3>
+            <div class="row g-2 grid-demo-row">
+              <div class="col"><div class="grid-demo-col">.col</div></div>
+              <div class="col"><div class="grid-demo-col">.col</div></div>
+              <div class="col"><div class="grid-demo-col">.col</div></div>
+            </div>
+          </div>
+          <div class="col-12 col-lg-4">
+            <h3 class="h6 mb-2">Responsive spans with <code>col-*</code></h3>
+            <div class="row g-2 grid-demo-row">
+              <div class="col-12 col-md-8"><div class="grid-demo-col">.col-12 .col-md-8</div></div>
+              <div class="col-12 col-md-4"><div class="grid-demo-col">.col-12 .col-md-4</div></div>
+            </div>
+          </div>
+          <div class="col-12 col-lg-4">
+            <h3 class="h6 mb-2">Column spacing utilities</h3>
+            <div class="row g-0 grid-demo-row mb-2">
+              <div class="col-6"><div class="grid-demo-col">.g-0</div></div>
+              <div class="col-6"><div class="grid-demo-col">.g-0</div></div>
+            </div>
+            <div class="row gx-4 gy-2 grid-demo-row">
+              <div class="col-6"><div class="grid-demo-col">.gx-4</div></div>
+              <div class="col-6"><div class="grid-demo-col">.gx-4</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card mb-4">
+      <div class="card-body">
+        <h2 class="h5">Pattern A: Landing Page Framework</h2>
+        <p class="small text-body-secondary">Your goal: establish purpose, visual hierarchy, and one clear primary action.</p>
+        <ul class="explain-list">
+          <li>Intro section establishes message and primary action.</li>
+          <li>Supporting cards preview key categories, services, or next steps.</li>
+        </ul>
+
+        <!-- Landing page skeleton -->
         <div class="row g-2">
-          <div class="col-12"><div class="wire">Navbar</div></div>
-          <div class="col-12"><div class="wire">Hero (headline + button)</div></div>
-          <div class="col-12 col-md-4"><div class="wire">Featured Destination Card</div></div>
-          <div class="col-12 col-md-4"><div class="wire">Featured Destination Card</div></div>
-          <div class="col-12 col-md-4"><div class="wire">Featured Destination Card</div></div>
+          <div class="col-12"><div class="wire">Top Navigation</div></div>
+          <div class="col-12"><div class="wire">Intro Section (headline + primary action)</div></div>
+          <div class="col-12 col-md-4"><div class="wire">Feature / Category Card</div></div>
+          <div class="col-12 col-md-4"><div class="wire">Feature / Category Card</div></div>
+          <div class="col-12 col-md-4"><div class="wire">Feature / Category Card</div></div>
           <div class="col-12"><div class="wire wire-muted">Footer</div></div>
         </div>
       </div>
@@ -85,23 +193,23 @@
 
     <section class="card mb-4">
       <div class="card-body">
-        <h2 class="h5">Pattern B: Destination Listing Page</h2>
-        <p class="small text-body-secondary">Your goal: filter and browse options quickly.</p>
+        <h2 class="h5">Pattern B: Browse / Collection Framework</h2>
+        <p class="small text-body-secondary">Your goal: help users filter, scan, and compare many items quickly.</p>
         <ul class="explain-list">
-          <li>Sidebar handles filters and quick controls.</li>
-          <li>Main grid handles destination cards responsively.</li>
+          <li>Side panel handles filters, tags, or quick tools.</li>
+          <li>Main grid presents repeatable item cards responsively.</li>
         </ul>
 
-        <!-- Listing page skeleton with sidebar filters -->
+        <!-- Browse page skeleton with side tools -->
         <div class="row g-2">
-          <div class="col-12"><div class="wire">Navbar + Breadcrumbs</div></div>
-          <div class="col-12 col-lg-3"><div class="wire">Filter Sidebar</div></div>
+          <div class="col-12"><div class="wire">Top Navigation + Context Trail</div></div>
+          <div class="col-12 col-lg-3"><div class="wire">Filter / Tools Panel</div></div>
           <div class="col-12 col-lg-9">
             <div class="row g-2">
-              <div class="col-12 col-md-6"><div class="wire">Destination Card</div></div>
-              <div class="col-12 col-md-6"><div class="wire">Destination Card</div></div>
-              <div class="col-12 col-md-6"><div class="wire">Destination Card</div></div>
-              <div class="col-12 col-md-6"><div class="wire">Destination Card</div></div>
+              <div class="col-12 col-md-6"><div class="wire">Item Card</div></div>
+              <div class="col-12 col-md-6"><div class="wire">Item Card</div></div>
+              <div class="col-12 col-md-6"><div class="wire">Item Card</div></div>
+              <div class="col-12 col-md-6"><div class="wire">Item Card</div></div>
             </div>
           </div>
           <div class="col-12"><div class="wire wire-muted">Pagination + Footer</div></div>
@@ -111,27 +219,38 @@
 
     <section class="card mb-4">
       <div class="card-body">
-        <h2 class="h5">Pattern C: Destination Detail / Itinerary Page</h2>
-        <p class="small text-body-secondary">Your goal: combine storytelling with practical trip information.</p>
+        <h2 class="h5">Pattern C: Detail + Supporting Info Framework</h2>
+        <p class="small text-body-secondary">Your goal: present one primary subject clearly while keeping key actions visible.</p>
         <ul class="explain-list">
-          <li>Main column carries narrative or day-by-day details.</li>
-          <li>Secondary column keeps key facts and conversion action visible.</li>
+          <li>Main column carries narrative, sections, or primary details.</li>
+          <li>Secondary column keeps supporting facts and primary actions visible.</li>
         </ul>
 
-        <!-- Detail page skeleton with sticky side info -->
+        <!-- Detail page skeleton with supporting side panel -->
         <div class="row g-2">
-          <div class="col-12"><div class="wire">Navbar</div></div>
-          <div class="col-12"><div class="wire">Large Destination Image + Title</div></div>
-          <div class="col-12 col-lg-8"><div class="wire">Itinerary Sections (Day 1, Day 2, Day 3)</div></div>
-          <div class="col-12 col-lg-4"><div class="wire">Trip Facts / Price / CTA</div></div>
-          <div class="col-12"><div class="wire wire-muted">Related Trips + Footer</div></div>
+          <div class="col-12"><div class="wire">Top Navigation</div></div>
+          <div class="col-12"><div class="wire">Hero Media + Page Title</div></div>
+          <div class="col-12 col-lg-8"><div class="wire">Primary Content Sections</div></div>
+          <div class="col-12 col-lg-4"><div class="wire">Supporting Facts / CTA</div></div>
+          <div class="col-12"><div class="wire wire-muted">Related Content + Footer</div></div>
         </div>
       </div>
     </section>
 
     <section class="alert alert-info mb-0">
       <h2 class="h6">Project 2 Tip</h2>
-      <p class="mb-0">Keep a shared component list across team members: navbar, footer, button styles, cards, and section spacing.</p>
+      <p class="mb-0">Keep a shared component list with your teammates: navbar, footer, button styles, cards, and section spacing.</p>
+    </section>
+
+    <section class="card mt-4 mb-0">
+      <div class="card-body">
+        <h2 class="h5 mb-2">Quick Self-Check</h2>
+        <ul class="explain-list mt-0 mb-0">
+          <li>Can you state the purpose of each page section before choosing component classes?</li>
+          <li>Are your column decisions intentional at mobile, tablet, and desktop widths?</li>
+          <li>Did you keep shared components and spacing patterns consistent across pages?</li>
+        </ul>
+      </div>
     </section>
   </main>
 </body>
