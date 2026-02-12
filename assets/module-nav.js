@@ -210,16 +210,12 @@
 
   const segments = window.location.pathname.split("/").filter(Boolean);
   const demosIndex = segments.lastIndexOf("demos");
-  if (demosIndex === -1) {
-    return;
-  }
-
-  const partsAfterDemos = segments.slice(demosIndex + 1);
+  const partsAfterRoot = demosIndex === -1 ? segments.slice() : segments.slice(demosIndex + 1);
   ensureStyles();
 
   const isDemosIndex =
-    partsAfterDemos.length === 0 ||
-    (partsAfterDemos.length === 1 && partsAfterDemos[0] === "index.html");
+    partsAfterRoot.length === 0 ||
+    (partsAfterRoot.length === 1 && partsAfterRoot[0] === "index.html");
 
   if (isDemosIndex) {
     const indexLinks = [
@@ -245,17 +241,17 @@
     return;
   }
 
-  if (partsAfterDemos.length < 2) {
+  if (partsAfterRoot.length < 2) {
     return;
   }
 
-  const moduleName = partsAfterDemos[0];
+  const moduleName = partsAfterRoot[0];
   const moduleConfig = modules[moduleName];
   if (!moduleConfig) {
     return;
   }
 
-  const currentLessonPath = partsAfterDemos.slice(1).join("/");
+  const currentLessonPath = partsAfterRoot.slice(1).join("/");
   if (moduleName === "bootstrap" && currentLessonPath.startsWith("travel-site-starter/")) {
     return;
   }
@@ -266,9 +262,8 @@
     return;
   }
 
-  const directoryDepth = Math.max(partsAfterDemos.length - 2, 0);
-  const toDemosRoot = "../".repeat(directoryDepth + 1);
-  const toModuleRoot = `${toDemosRoot}${moduleName}/`;
+  const toRoot = "../".repeat(Math.max(partsAfterRoot.length - 1, 0));
+  const toModuleRoot = `${toRoot}${moduleName}/`;
 
   const lessonLinks = moduleConfig.lessons
     .map((lesson) => {
@@ -279,7 +274,7 @@
 
   mountNav({
     ariaLabel: `${moduleConfig.label} lesson navigation`,
-    homeHref: `${toDemosRoot}index.html`,
+    homeHref: `${toRoot}index.html`,
     homeLabel: "Back to modules",
     crumbHref: null,
     crumbLabel: `You are in ${moduleConfig.label}`,
